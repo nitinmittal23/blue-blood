@@ -31,6 +31,9 @@ header p{margin:12px 0 0;color:#c4c1cb}
 #top a{display:flex;justify-content:space-between;gap:10px;padding:7px 0;color:var(--ink);text-decoration:none;font-weight:600}
 #top a:hover{text-decoration:underline}
 #top small{font-size:15px;font-weight:400;color:#c4c1cb}
+footer{position:fixed;left:28px;bottom:24px;display:flex;align-items:center;gap:20px;padding:18px 22px;border-radius:18px;background:var(--ground);color:#c4c1cb;font-size:15px;line-height:1.35;pointer-events:none}
+footer svg{flex:none;width:92px;height:auto}
+footer span{max-width:170px}
 #tip{position:fixed;z-index:2;left:0;top:0;pointer-events:none;padding:9px 13px;border-radius:12px;background:#f6f5f8;color:#0d0b14;font-size:15px;line-height:1.3;max-width:260px}
 #tip b{display:block;font-size:17px}
 #tip[hidden]{display:none}
@@ -45,7 +48,8 @@ button:hover{background:#3b3844}
 #card p{margin:0 0 10px}
 #card a{color:#0000e6;font-weight:600}
 #shut{position:absolute;top:8px;right:8px;width:44px;padding:0;background:none;color:#0d0b14;font-size:24px}
-@media(max-width:700px){header{padding:18px 16px;max-width:none;right:0}header p{max-width:250px;font-size:15px}#key{margin-top:12px;grid-template-columns:1fr 1fr;font-size:14px;gap:10px}#key h2{font-size:15px}nav{top:14px;right:14px}#total{font-size:13px}#total b{font-size:23px}#card{bottom:16px}
+@media(min-width:701px) and (max-width:1180px){#card{left:auto;right:28px;transform:none}}
+@media(max-width:700px){header{padding:18px 16px;max-width:none;right:0}header p{max-width:250px;font-size:15px}#key{margin-top:12px;grid-template-columns:1fr 1fr;font-size:14px;gap:10px}#key h2{font-size:15px}nav{top:14px;right:14px}footer{left:16px;right:16px;bottom:16px;padding:16px 18px;font-size:14px}footer span{max-width:none}#total{font-size:13px}#total b{font-size:23px}#card{bottom:16px}
 #top{display:none}#top::before{display:none}#top.open{z-index:2;display:block;top:auto;right:16px;left:16px;bottom:16px;width:auto;padding:16px 18px;border-radius:20px;background:#1c1a21}}
 </style>
 </head>
@@ -60,6 +64,8 @@ button:hover{background:#3b3844}
 <p id="total"><b id="sum">$0</b><span id="span">sent on Base</span></p>
 <section id="top"><h2>Biggest in the last minute</h2><ol id="list"></ol></section>
 <div id="tip" hidden><b></b><span></span></div>
+<!-- Base's own white logo from github.com/base/brand-kit, unchanged. -->
+<footer><svg viewBox="0 0 1280 323.84" role="img" aria-label="Base" fill="#fff"><path d="M447.23,323.58c-25.22,0-49.54-9.22-63.87-33.54h-8.32v26.62h-57.34V0h57.34v115.2h8.32c14.72-25.22,42.24-34.94,67.07-34.94,61.95,0,103.81,49.54,103.81,119.3s-45.95,123.9-107.01,123.9v.13ZM434.82,272.26c35.33,0,60.54-28.93,60.54-70.27s-25.73-70.27-60.54-70.27-59.65,27.52-59.65,70.27,25.22,70.27,59.65,70.27ZM660.22,323.58c-44.03,0-79.87-26.62-79.87-70.27s39.42-67.97,87.17-72.96l67.46-6.91v-12.8c0-19.71-16.13-33.54-44.54-33.54s-42.75,11.9-47.74,29.82h-55.04c5.5-43.65,41.73-76.67,102.78-76.67s97.79,28.42,97.79,83.97v112c0,14.21,1.41,33.92,2.3,39.42v.9h-55.04c-.51-7.81-.51-15.1-.51-22.91h-8.32c-14.21,22.91-39.04,29.82-66.56,29.82l.13.13ZM675.84,280.45c37.63,0,59.26-28.42,59.26-57.34v-11.52l-50.56,6.02c-31.23,3.71-46.34,12.8-46.34,33.02s15.62,29.82,37.63,29.82ZM926.08,323.58c-57.86,0-99.2-28.93-105.6-74.37h56.45c6.4,20.22,27.52,28.93,49.54,28.93s40.83-9.6,40.83-26.62-17.41-21.63-41.34-25.73l-24.32-4.1c-45.95-7.81-74.37-27.14-74.37-68.35s39.42-72.96,94.08-72.96,88.58,24.83,98.18,67.97h-55.04c-6.4-17.02-23.42-23.81-42.75-23.81s-38.53,10.11-38.53,24.32,11.9,19.33,36.74,23.42l24.32,4.1c44.54,7.3,78.46,25.73,78.46,70.27s-40.45,77.18-96.9,77.18l.26-.26ZM1166.59,323.58c-70.66,0-117.5-48.26-117.5-122.11s49.54-121.22,118.02-121.22,112.9,53.25,112.9,123.52v10.11h-174.85c2.82,38.14,29.44,60.54,61.57,60.54s42.75-9.22,50.56-25.22h58.75c-11.9,43.14-54.66,74.37-109.31,74.37h-.13ZM1223.94,175.87c-4.61-30.72-28.93-48.64-57.34-48.64s-55.04,17.41-60.54,48.64h118.02-.13Z"/><path d="M13.82,316.8c-9.22,0-13.82-4.61-13.82-13.82V100.99c0-9.22,4.61-13.82,13.82-13.82h201.98c9.22,0,13.82,4.61,13.82,13.82v201.98c0,9.22-4.61,13.82-13.82,13.82H13.82Z"/></svg><span>Live data from Base. Unofficial, not made by Base.</span></footer>
 <section id="card" hidden aria-live="polite">
   <button id="shut" aria-label="Close">×</button>
   <h2 id="what"></h2><p id="when"></p><a id="link" target="_blank" rel="noopener">See it on Basescan</a>
@@ -201,7 +207,7 @@ function watch(now) {
     if (!f) { n.el.remove(); names.delete(tag); continue; }
     const x = f.x / f.n * unit + 12 + Math.sqrt(f.n) * unit * 0.24, y = f.y / f.n * unit - 12;
     n.most = Math.max(n.most ?? 0, f.n);
-    const free = f.n > n.most * 0.8 && y > 8 && x + n.wide < innerWidth - (innerWidth < 1000 ? 8 : 300) && (innerWidth >= 700 || y > 250)
+    const free = f.n > n.most * 0.8 && y > 8 && x + n.wide < innerWidth - (innerWidth < 700 ? 8 : 300) && (innerWidth >= 700 || y > 250)
       && Math.hypot((x + n.wide / 2) / unit - big.x, (y + 12) / unit - big.y) > big.r * 1.35 + n.wide / 2 / unit
       && (innerWidth < 700 || x > 350 || y > 330) && !taken.some(t => x < t.x + t.wide && t.x < x + n.wide && Math.abs(y - t.y) < 30);
     n.el.style.translate = `${x}px ${y}px`;
@@ -239,20 +245,15 @@ const ago = tx => { const s = Math.max(1, Math.round(Date.now() / 1000 - tx.time
 const ethText = tx => `${tx.eth < 1e-6 ? 'Under 0.000001' : tx.eth.toLocaleString('en-US', { maximumSignificantDigits: 4 })} ETH`;
 const title = tx => ({ usdc: `${tx.usd < 0.01 ? 'Under 0.01' : tx.usd.toLocaleString('en-US', { maximumFractionDigits: 2 })} USDC`, eth: tx.usd ? `${ethText(tx)} (about ${money(tx.usd)})` : ethText(tx), made: 'A new contract', other: 'Someone used an app or token' })[tx.kind];
 
-/** The note beside the pointer. */
+/** What flowed into the big drop, shown beside it while the pointer is on it. */
 function explain(under) {
-  const tip = $('tip'), tx = under && known.get(under.tag >>> 2);
-  tip.hidden = !under || !!hand || !$('card').hidden;
+  const tip = $('tip');
+  tip.hidden = touch || innerWidth < 700 || under?.kind !== 1 || !!hand;
   if (tip.hidden) return;
-  let head, text;
-  if (under.kind === 1) {
-    const n = k => landed.filter(l => l.tx.kind === k).length.toLocaleString('en-US');
-    head = 'Money on the move'; text = `${n('usdc')} USDC and ${n('eth')} ETH transactions flowed in here in the last minute.`;
-  } else if (tx) { head = title(tx); text = `Sent ${ago(tx)}. Click for details.`; if (!isMoney(tx)) text = text.replace('Sent', 'Happened'); }
-  else { head = 'The pool'; text = 'Transactions that didn’t send USDC or ETH end up here.'; }
-  tip.children[0].textContent = head; tip.children[1].textContent = text;
-  const x = over.x * unit, y = over.y * unit;
-  tip.style.translate = `${clamp(x + 18, 8, innerWidth - tip.offsetWidth - 8)}px ${clamp(y - tip.offsetHeight - 14, 8, innerHeight - tip.offsetHeight - 8)}px`;
+  const n = k => landed.filter(l => l.tx.kind === k).length.toLocaleString('en-US');
+  tip.children[0].textContent = 'Money on the move';
+  tip.children[1].textContent = `${n('usdc')} USDC and ${n('eth')} ETH transactions flowed in here in the last minute.`;
+  tip.style.translate = `${Math.min((big.x + big.r * 1.35) * unit, innerWidth - tip.offsetWidth - 8)}px ${(big.y + big.r * 0.2) * unit}px`;
 }
 
 // ---- Live feed: public Base nodes, straight from the visitor's browser. ----
@@ -326,7 +327,7 @@ async function poll() {
       }
     }
     fails = 0;
-    say(`This is Base, live. Each drop is one real transaction, a few seconds old. ${touch ? 'Tap' : 'Point at'} one to see what it is.`);
+    say(`This is Base, live. Each drop is one real transaction, a few seconds old. ${touch ? 'Tap' : 'Click'} one to see its transaction.`);
   } catch (e) {
     fails++;
     if (fails % 2 === 0) { node = (node + 1) % NODES.length; next = 0; }
@@ -573,7 +574,8 @@ function frame(now) {
     if (under && under.kind !== 1 && under.y < h * 0.7 && now - stirred > 1200 && under.tag !== pointed) under = null;
     pointed = under ? under.tag : -1;
     explain(under);
-    // A drop in the air slows down under the pointer, so there is time to read it and click it.
+    canvas.style.cursor = under && under.y < h * 0.7 ? 'pointer' : '';
+    // A drop in the air slows down under the pointer, so there is time to click it.
     slowly = under && under.kind !== 1 && under.y < h * 0.7 ? 0.12 : 1;
     if (now - told > 1000) { told = now; tally(now); }
     $('total').style.left = (big.x + big.lean) * unit + 'px'; $('total').style.top = (big.y + big.dip + big.r * 0.25) * unit + 'px';
