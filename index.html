@@ -17,6 +17,10 @@ html,body{height:100%}
 body{margin:0;overflow:hidden;background:var(--ground);color:var(--ink);font:16px/1.4 "Schibsted Grotesk",system-ui,sans-serif}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 canvas:active{cursor:grabbing}
+/* Nothing shows until it has something to show. */
+canvas,#total,#top{transition:opacity .5s}
+body:not(.ready) :is(canvas,#total),#top.empty{opacity:0}
+#top.empty{pointer-events:none}
 h1,h2,p,ol,dl,dd{margin:0}
 h2{font-size:16px;font-weight:600}
 button{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--panel);color:var(--ink);font:600 16px "Schibsted Grotesk",system-ui,sans-serif;cursor:pointer}
@@ -24,9 +28,6 @@ button:hover{background:var(--lift)}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 #left{position:fixed;z-index:1;top:24px;left:28px;width:304px;pointer-events:none}
 #left>*{pointer-events:auto}
-#left::before,#race::before{content:"";position:absolute;z-index:-1;inset:-24px -70px -30px -28px;background:var(--ground);opacity:.8;filter:blur(18px)}
-#race::before{inset:-84px -28px -8px -20px}
-#race{position:relative}
 h1{font-size:clamp(38px,4.2vw,54px);line-height:1;font-weight:700;letter-spacing:-.035em;text-shadow:0 1px 12px var(--ground)}
 #status{margin:10px 0 16px;color:#d2cfd9;text-shadow:0 1px 8px var(--ground),0 0 2px var(--ground)}
 #pick{display:flex;flex-wrap:wrap;gap:8px}
@@ -69,6 +70,8 @@ footer{position:fixed;left:28px;bottom:20px;padding:9px 14px;border-radius:14px;
 .shut{position:absolute;top:8px;right:8px;width:44px;padding:0;background:none;color:#0d0b14;font-size:24px}
 .shut:hover{background:#e2e0e8}
 .sheet :focus-visible{outline-color:#0000e6}
+#about{top:50%;bottom:auto;transform:translate(-50%,-50%);max-height:calc(100dvh - 32px);overflow:auto}
+#about p:last-child{margin:0}
 [hidden]{display:none!important}
 @media(max-height:820px) and (min-width:701px){.chain{padding:9px 14px 10px}.chain .n{margin-top:2px}.chain .n b{font-size:23px}.bar{margin:5px 0 6px}#cards{gap:6px}}
 @media(max-height:690px) and (min-width:701px){#top{display:none}.chain p{display:none}.bar{margin-bottom:2px}}
@@ -78,7 +81,7 @@ footer{position:fixed;left:28px;bottom:20px;padding:9px 14px;border-radius:14px;
 #pick{gap:6px;flex-wrap:nowrap}#pick button{flex:1;justify-content:center;padding:0;height:46px}#pick span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #top{display:none}#top.open{display:block;position:fixed;z-index:2;left:14px;right:14px;bottom:14px;margin:0;background:#1c1a21}
 #right{display:contents}nav{position:fixed;top:12px;right:14px;z-index:1}nav button{padding:0 11px;font-size:14px}
-#left::before{inset:-14px -14px 0}#race::before{inset:-6px -18px -230px;display:none}#race{position:fixed;left:18px;right:18px;top:var(--under,180px);padding:0;font-size:15px}
+#race{position:fixed;left:18px;right:18px;top:var(--under,180px);padding:0;font-size:15px}
 #cards{position:fixed;left:14px;right:14px;top:calc(var(--under,180px) + 26px);gap:4px}
 .chain{display:grid;grid-template-columns:112px 1fr auto;align-items:center;gap:0 8px;padding:6px 12px 8px;border-radius:13px}.chain h2{font-size:15px;gap:7px}.chain h2 b,.chain p{display:none}
 .chain .n{display:contents}.chain .n b{font-size:18px;text-align:right}.chain .n span:last-child{font-size:15px;min-width:64px;text-align:right}
@@ -93,7 +96,7 @@ footer{position:fixed;left:28px;bottom:20px;padding:9px 14px;border-radius:14px;
   <h1>Blood Bath</h1>
   <p id="status" role="status">Connecting…</p>
   <div id="pick" role="group" aria-label="Chains to compare"></div>
-  <section id="top"><h2>Biggest transfers</h2><ol id="list"></ol></section>
+  <section id="top" class="empty"><h2>Biggest transfers</h2><ol id="list"></ol></section>
 </div>
 <div id="right">
   <nav><button id="how">How it works</button><button id="pause">Pause</button></nav>
@@ -231,6 +234,8 @@ function restart() {
   perDrop = [1, 2, 5, 10, 20, 50, 100].find(n => all / n <= 200) ?? 200;
   history.replaceState(null, '', '#' + chosen().map(i => CHAINS[i].id).join(','));
   recolour(); cards(); tally(began); shut();
+  // On the first comparison the big drop starts in the right colours instead of turning to them.
+  if (!shown.some(Boolean)) big.shares.forEach((s, i) => { shown[i] = s; });
   tell(paused || document.hidden ? [] : chosen().map(i => CHAINS[i].id));
   if (!paused) say('Connecting…');
 }
@@ -267,6 +272,8 @@ function open(now) {
 // ---- Transactions waiting to fall, and the ones we can still name. ----
 const MAX_KNOWN = 30000;
 const known = new Map();
+/** How many more drops of rain may start now. */
+let pouring = 9;
 let nextId = 1, queue = [], picked = 0, moneyDrops = [], best = [];
 const usdBeads = usd => Math.min(75, Math.round(2 + 0.3 * usd ** 0.47)) * (innerWidth <= 700 ? 0.4 : 1);
 function remember(i, tx) {
@@ -316,9 +323,11 @@ function rain(i, n, tx, counted = true) {
   const s = state[i];
   if (counted) s.count += n;
   s.owed += n / perDrop;
-  for (; s.owed >= 1; s.owed--) put(beside(), 0, 0, 0.06 + Math.random() * 0.16, tx ? remember(i, tx) : i);
+  // After a stall everything is due at once. It is all counted, but only so much falls, or it would hang there as a sheet.
+  for (; s.owed >= 1; s.owed--) if (pouring-- > 0) put(beside(), 0, 0, 0.06 + Math.random() * 0.16, tx ? remember(i, tx) : i);
 }
 function pour(now, dt) {
+  pouring = Math.min(pouring + dt * 0.4, 9);
   const open_ = openedAt && now >= openedAt;
   if (open_) elapsed = now - openedAt;
   for (const i of chosen()) if (isSolana(i) && (open_ ? state[i].up : state[i].flowing)) rain(i, state[i].rate * dt / 1000, null, !!open_);
@@ -495,6 +504,7 @@ function tally(now) {
     p.bar.style.width = share * 100 + '%';
     p.rate.textContent = late ? 'No answer' : elapsed > 4000 ? `${short(s.count / elapsed * 1000)} /s` : '';
     if (late) p.usd.textContent = `Can’t reach ${CHAINS[i].name}. Trying again…`;
+    else if (!openedAt) p.usd.textContent = 'Connecting…';
     else p.usd.innerHTML = isSolana(i) ? (s.sampled ? `About <b>${money(usdOf(i))}</b> sent, estimated` : 'Sampling blocks…') : `<b>${money(usdOf(i))}</b> sent`;
   }
   // Each chain's largest transfers fly into the big drop: its lowest bar that lets its share of about four a second through.
@@ -511,7 +521,7 @@ function tally(now) {
     a.append(money(tx.usd), what); li.append(a);
     return li;
   }));
-  $('top').style.visibility = best.length ? '' : 'hidden';
+  $('top').classList.toggle('empty', !best.length);
 }
 const total = { to: 0, shown: 0 };
 const ago = tx => { const s = Math.max(1, Math.round(Date.now() / 1000 - tx.time)); return s < 90 ? `${s}s ago` : `${Math.round(s / 60)} min ago`; };
@@ -758,8 +768,10 @@ void main(){
   vec4 a=texture(near,q),b=texture(mid,q),c=texture(far,q);
   vec2 here=vec2(q.x*tank.x,(1.-q.y)*tank.y),from=(here-big.xy)/big.z;
   float glow=exp(-dot(from,from)*.32);
-  float hue[5];mixof(far,farT,q,hue);settle(hue);
-  vec3 col=room(q)+tone(hue,1)*(smoothstep(0.,4.,c.r)*.3)+mean*glow*.2;
+  float hue[5];mixof(far,farT,q,hue);
+  // Near the big drop there is hardly any other liquid to take a colour from, so the light there is the drop's own.
+  float own_=smoothstep(.02,.5,(hue[0]+hue[1]+hue[2]+hue[3]+hue[4])/max(c.r,.02));settle(hue);
+  vec3 col=room(q)+mix(mean,tone(hue,1),own_)*(smoothstep(0.,4.,c.r)*.3)+mean*glow*.2;
   float held=smoothstep(.25,.95,b.a/max(b.r,.001)),body=smoothstep(.4,1.2,c.r)*(1.-held);
   // The pool's outline comes from the smoother copy, so single beads don't show in it.
   float amount=mix(a.r,b.r,body);
@@ -1014,6 +1026,7 @@ function frame(now) {
     if (steps) stepMs = stepMs * 0.95 + (performance.now() - t) / steps * 0.05;
   }
   draw(now);
+  if (!document.body.classList.contains('ready')) document.body.classList.add('ready');
   frames++;
   if (now - since > 1000) {
     const fps = frames * 1000 / (now - since);
