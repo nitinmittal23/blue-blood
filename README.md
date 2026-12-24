@@ -4,7 +4,7 @@ Solana, Base, Polygon, Optimism and Arbitrum, live, as five colours of rain fill
 
 - One drop of rain stands for the same number of transactions on every chain, so the pool's colours match their real shares
 - The biggest transfers fly into the big blob, which is split by the money sent on each chain
-- Click a drop to see a transaction behind it, or the big blob to burst it
+- Click the big blob to burst it
 - Drag through the pool to push the liquid, or hold to gather it
 - The address remembers the chains, such as `#solana,base`
 
