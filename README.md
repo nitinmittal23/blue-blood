@@ -1,6 +1,6 @@
 # Blood Bath
 
-Solana, Base, Polygon, Optimism and Arbitrum, live, as five colours of rain filling one pool. Pick any mix of chains. They all start from zero at the same moment, so you can see how much each one fills in the same time. The liquid is written in [Blood](https://github.com/anomalyco/blood) and compiled to WebAssembly.
+Solana, Base, Polygon, Optimism and Arbitrum, live, as five colours of rain filling one pool. Pick any mix of chains. They all start counting from zero at the same moment, so you can see how much each one does in the same time. It opens with Base. The liquid is written in [Blood](https://github.com/anomalyco/blood) and compiled to WebAssembly.
 
 - One drop of rain stands for the same number of transactions on every chain, so the pool's colours match their real shares
 - The biggest transfers fly into the big drop, which is split by the money sent on each chain
