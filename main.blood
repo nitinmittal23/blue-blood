@@ -10,10 +10,13 @@ const PULL: f32 = 0.09
 const PUSH: f32 = 0.34
 const THICK: f32 = 0.02
 
+/// How hard the liquids of two chains push each other away, so that each gathers in pools of its own colour.
+const APART: f32 = 0.03
+
 /// The fastest a bead may move in one step. Below 1, so it can't jump past a neighbour.
 const TOP_SPEED: f32 = 0.42
 
-/// A bead's place, last place and speed, and the drop it belongs to.
+/// A bead's place and last place, and the drop it belongs to.
 @repr(C)
 @derive(Copy)
 pub struct Bead {
@@ -27,7 +30,7 @@ pub struct Bead {
     /// 0 when the bead is free, 1 when it is part of the big drop, 2 when it is on its way there,
     /// 3 when it has just joined and is sinking in.
     pub held: u32
-    /// The transaction it came from, with its kind in the low two bits.
+    /// The transaction it came from, with its chain in the low three bits.
     pub tag: u32
 }
 
@@ -110,6 +113,7 @@ priv fn relax(mut beads: [Bead], starts: [u32], order: [u32], cols: u64, rows: u
     let last_row = std.num.min(row + 1, rows - 1)
     let who: [u32; 64] = [0; 64]
     let gap: [f32; 64] = [0.0; 64]
+    let strange: [f32; 64] = [0.0; 64]
     let found: u64 = 0
     let density: f32 = 0.0
     let near: f32 = 0.0
@@ -128,6 +132,8 @@ priv fn relax(mut beads: [Bead], starts: [u32], order: [u32], cols: u64, rows: u
             near += q * q * q
             who[found] = j.to_u32()
             gap[found] = d
+            // The tag's low three bits are the chain. The big drop's own beads belong to all of them.
+            strange[found] = if me.held == 0 && (beads[j].tag & 7) != (me.tag & 7) { APART } else { 0.0 }
             found += 1
         }
     }
@@ -147,7 +153,7 @@ priv fn relax(mut beads: [Bead], starts: [u32], order: [u32], cols: u64, rows: u
         // Half goes to each bead, so the pair's middle never moves. The last term is thickness:
         // neighbours drifting apart or together are slowed.
         let closing = ((b.x - b.was_x - vx) * dx + (b.y - b.was_y - vy) * dy) / d
-        let shove = within((pressure * q + near_pressure * q * q) * 0.25 - closing * q * THICK, -0.12, 0.12) / d
+        let shove = within((pressure * q + near_pressure * q * q + strange[n] * q) * 0.25 - closing * q * THICK, -0.12, 0.12) / d
         beads[j].x = within(b.x + dx * shove, 0.0, width)
         beads[j].y = within(b.y + dy * shove, 0.0, height)
         moved_x -= dx * shove
