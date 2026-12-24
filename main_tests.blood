@@ -92,3 +92,22 @@ test "the big drop absorbs only the travelling beads that reached it" (seed: u64
     assert left == expected.len()
     for i in 0..left { assert beads[i].tag == expected[i] }
 }
+
+test "free beads and the big drop's beads don't move each other" (seed: u64, mut random: std.Tape) {
+    let all = random_beads(mut random, random.pick(50), 6.0, 6.0)
+    let free: Vec<Bead> = []
+    for b in all { if b.held == 0 { free.push(b) } }
+    let starts = Vec.filled<u32>(37, 0)
+    let order = Vec.filled<u32>(all.len(), 0)
+    for _ in 0..5 {
+        step(mut all, mut starts, mut order, 6, 6.0, 6.0, 0.01)
+        step(mut free, mut starts, mut order, 6, 6.0, 6.0, 0.01)
+    }
+    let n: u64 = 0
+    for b in all {
+        if b.held != 0 { continue }
+        assert (b.x - free[n].x).abs() < 0.01 && (b.y - free[n].y).abs() < 0.01
+        n += 1
+    }
+    assert n == free.len()
+}

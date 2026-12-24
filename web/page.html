@@ -200,7 +200,8 @@ function watch(now) {
     const f = found.get(tag);
     if (!f) { n.el.remove(); names.delete(tag); continue; }
     const x = f.x / f.n * unit + 12 + Math.sqrt(f.n) * unit * 0.24, y = f.y / f.n * unit - 12;
-    const free = y > 8 && x + n.wide < innerWidth - (innerWidth < 1000 ? 8 : 300) && (innerWidth >= 700 || y > 250)
+    n.most = Math.max(n.most ?? 0, f.n);
+    const free = f.n > n.most * 0.8 && y > 8 && x + n.wide < innerWidth - (innerWidth < 1000 ? 8 : 300) && (innerWidth >= 700 || y > 250)
       && Math.hypot((x + n.wide / 2) / unit - big.x, (y + 12) / unit - big.y) > big.r * 1.35 + n.wide / 2 / unit
       && (innerWidth < 700 || x > 350 || y > 330) && !taken.some(t => x < t.x + t.wide && t.x < x + n.wide && Math.abs(y - t.y) < 30);
     n.el.style.translate = `${x}px ${y}px`;

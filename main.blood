@@ -119,6 +119,8 @@ priv fn relax(mut beads: [Bead], starts: [u32], order: [u32], cols: u64, rows: u
             let dy = beads[j].y - me.y
             let d2 = dx * dx + dy * dy
             if d2 >= 1.0 || d2 < 0.000001 || found == CROWD { continue }
+            // The big drop's liquid and the pool's don't mix, so neither can cling to the other.
+            if (beads[j].held == 0) != (me.held == 0) { continue }
             let d = d2.sqrt()
             let q = 1.0 - d
             density += q * q
