@@ -212,7 +212,7 @@ function place() {
   const above = $('cards').getBoundingClientRect().bottom / unit;
   const room = h * 0.77 - above;
   big.y = above + room / 2;
-  big.fit = clamp((room - 3) / (big.r * 2.9), 0.5, 1);
+  big.fit = clamp((room - 6) / (big.r * 2.9), 0.5, 1);
 }
 
 // ---- One comparison: every chosen chain starts at zero at the same moment. ----
