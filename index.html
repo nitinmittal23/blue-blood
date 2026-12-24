@@ -63,15 +63,22 @@ nav{display:flex;justify-content:flex-end;gap:8px}
 footer{position:fixed;left:28px;bottom:20px;padding:9px 14px;border-radius:14px;background:var(--panel);color:#d2cfd9;font-size:15px;pointer-events:none}
 .sum{position:fixed;left:0;top:0;pointer-events:none;font-weight:600;white-space:nowrap;text-shadow:0 1px 8px #000}
 #mark{position:fixed;left:-23px;top:-23px;width:46px;height:46px;border:3px solid #fff;border-radius:50%;pointer-events:none}
-.sheet{position:fixed;z-index:3;left:50%;bottom:28px;transform:translateX(-50%);width:min(460px,calc(100% - 32px));padding:18px 20px;border-radius:20px;background:#f6f5f8;color:#0d0b14;box-shadow:0 18px 60px rgb(0 0 0/.6)}
+.sheet{position:fixed;z-index:3;left:50%;bottom:28px;transform:translateX(-50%);width:min(460px,calc(100% - 32px));padding:18px 20px;border-radius:24px;color:var(--ink);
+background:radial-gradient(120% 70% at 12% 0,rgb(255 255 255/.13),transparent 60%),linear-gradient(160deg,rgb(38 42 66/.8),rgb(14 14 24/.86) 55%,rgb(20 24 44/.84));backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);
+box-shadow:0 24px 80px rgb(0 0 0/.6),inset 0 1px 0 rgb(255 255 255/.42),inset 0 0 0 1px rgb(190 205 255/.2),inset 0 -22px 44px -26px rgb(120 160 255/.4)}
 .sheet h2{margin:0 44px 6px 0;font-size:24px;line-height:1.15;letter-spacing:-.02em}
 .sheet p{margin:0 0 10px}
-.sheet a{color:#0000e6;font-weight:600}
-.shut{position:absolute;top:8px;right:8px;width:44px;padding:0;background:none;color:#0d0b14;font-size:24px}
-.shut:hover{background:#e2e0e8}
-.sheet :focus-visible{outline-color:#0000e6}
-#about{top:50%;bottom:auto;transform:translate(-50%,-50%);max-height:calc(100dvh - 32px);overflow:auto}
-#about p:last-child{margin:0}
+.sheet a{color:#b9c9ff;font-weight:600}
+.shut{position:absolute;top:8px;right:8px;width:44px;padding:0;background:none;color:var(--ink);font-size:24px}
+.shut:hover{background:rgb(255 255 255/.14)}
+#about{top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(540px,calc(100% - 28px));max-height:calc(100dvh - 32px);overflow:auto;padding:24px 28px 22px}
+#about>h2{font-size:28px;margin-bottom:18px}
+#about ul{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+#about li{display:grid;grid-template-columns:60px 1fr;gap:0 18px;align-items:center}
+#about li svg{width:60px;height:60px;display:block}
+#about h3{margin:0 0 2px;font-size:18px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+#about p{margin:0;color:#d5d3df;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+#about .note{margin-top:20px;padding-top:14px;border-top:1px solid rgb(190 205 255/.2);font-size:15px;color:var(--dim)}
 [hidden]{display:none!important}
 @media(max-height:820px) and (min-width:701px){.chain{padding:9px 14px 10px}.chain .n{margin-top:2px}.chain .n b{font-size:23px}.bar{margin:5px 0 6px}#cards{gap:6px}}
 @media(max-height:690px) and (min-width:701px){#top{display:none}.chain p{display:none}.bar{margin-bottom:2px}}
@@ -86,12 +93,13 @@ footer{position:fixed;left:28px;bottom:20px;padding:9px 14px;border-radius:14px;
 .chain{display:grid;grid-template-columns:112px 1fr auto;align-items:center;gap:0 8px;padding:6px 12px 8px;border-radius:13px}.chain h2{font-size:15px;gap:7px}.chain h2 b,.chain p{display:none}
 .chain .n{display:contents}.chain .n b{font-size:18px;text-align:right}.chain .n span:last-child{font-size:15px;min-width:64px;text-align:right}
 .bar{grid-column:1/-1;margin:4px 0 0;height:5px}
-#total{font-size:14px}#total b{font-size:20px}footer{left:14px;right:14px;bottom:14px;text-align:center;font-size:14px}.sheet{bottom:14px}}
+#total{font-size:14px}#total b{font-size:20px}footer{left:14px;right:14px;bottom:14px;text-align:center;font-size:14px}.sheet{bottom:14px}
+#about{padding:18px 18px 16px}#about>h2{font-size:24px;margin-bottom:12px}#about ul{gap:13px}#about li{grid-template-columns:44px 1fr;gap:0 14px}#about li svg{width:44px;height:44px}#about h3{font-size:17px}#about p{font-size:15px;line-height:1.35;text-align:left}#about .note{margin-top:13px;padding-top:11px;font-size:14px}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="solana" x1="8.27174" y1="86.4852" x2="85.3763" y2="-3.71625" gradientUnits="userSpaceOnUse"><stop offset="0.08" stop-color="#9945FF"/><stop offset="0.3" stop-color="#8752F3"/><stop offset="0.5" stop-color="#5497D5"/><stop offset="0.6" stop-color="#43B4CA"/><stop offset="0.72" stop-color="#28E0B9"/><stop offset="0.97" stop-color="#19FB9B"/></linearGradient></defs></svg>
-<canvas id="tank" aria-label="Rain in the colour of each chain fills a pool. Above it hangs one big drop, split between the chains by the money sent on them."></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="solana" x1="8.27174" y1="86.4852" x2="85.3763" y2="-3.71625" gradientUnits="userSpaceOnUse"><stop offset="0.08" stop-color="#9945FF"/><stop offset="0.3" stop-color="#8752F3"/><stop offset="0.5" stop-color="#5497D5"/><stop offset="0.6" stop-color="#43B4CA"/><stop offset="0.72" stop-color="#28E0B9"/><stop offset="0.97" stop-color="#19FB9B"/></linearGradient><radialGradient id="gb" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#5f7dff"/><stop offset=".55" stop-color="#0a1fe0"/><stop offset="1" stop-color="#5b8cff"/></radialGradient><radialGradient id="gg" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#3dffb0"/><stop offset=".55" stop-color="#0a9a5c"/><stop offset="1" stop-color="#73ffc0"/></radialGradient><radialGradient id="gp" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#c08cff"/><stop offset=".55" stop-color="#6a1fd0"/><stop offset="1" stop-color="#cf9bff"/></radialGradient></defs></svg>
+<canvas id="tank" aria-label="Rain in the colour of each chain fills a pool. Above it floats one big blob, split between the chains by the money sent on them."></canvas>
 <div id="left">
   <h1>Blood Bath</h1>
   <p id="status" role="status">Connecting…</p>
@@ -113,11 +121,17 @@ footer{position:fixed;left:28px;bottom:20px;padding:9px 14px;border-radius:14px;
 <section id="about" class="sheet" hidden>
   <button class="shut" aria-label="Close">×</button>
   <h2>How it works</h2>
-  <p id="scale"></p>
-  <p id="flow"></p>
-  <p>Counts include failed transactions and leave out the chains’ own system ones. Money is the largest USDC transfer in a transaction or, if there is none, the ETH, POL or SOL it sent. Other tokens aren’t counted.</p>
-  <p id="sol"></p>
-  <p>Your browser reads public nodes directly. The liquid is simulated by a small program written in <a href="https://github.com/anomalyco/blood" target="_blank" rel="noopener">Blood</a>. <a href="https://github.com/nitinmittal23/blue-blood" target="_blank" rel="noopener">See the code</a></p>
+  <ul>
+    <li><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M22 6C25.9 18.1 33 23.6 33 32.4A11 11 0 0 1 11 32.4C11 23.6 18.1 18.1 22 6Z" fill="url(#gb)"/><ellipse cx="18.1" cy="29.1" rx="1.8" ry="3.3" fill="#fff"/><path d="M45 2C46.8 7.5 50 10.0 50 14.0A5 5 0 0 1 40 14.0C40 10.0 43.2 7.5 45 2Z" fill="url(#gg)"/><ellipse cx="43.2" cy="12.5" rx="0.8" ry="1.5" fill="#fff"/><path d="M46 32C48.5 39.7 53 43.2 53 48.8A7 7 0 0 1 39 48.8C39 43.2 43.5 39.7 46 32Z" fill="url(#gp)"/><ellipse cx="43.5" cy="46.7" rx="1.1" ry="2.1" fill="#fff"/></svg>
+      <div><h3 id="scale"></h3><p>Its colour tells you the chain. Near or far, big or small, every drop counts the same.</p></div></li>
+    <li><svg viewBox="0 0 60 60" aria-hidden="true"><clipPath id="round"><path d="M30 5C41 4 52 9 55 20C58 31 55 45 45 52C35 58 20 57 11 48C3 40 3 25 9 16C14 9 21 6 30 5Z"/></clipPath><g clip-path="url(#round)"><path fill="url(#gb)" d="M0 0h60v60H0z"/><path fill="url(#gg)" d="M0 0h20q5 15 0 30t0 30H0z"/><path fill="url(#gp)" d="M42 0h18v60H42q-5-15 0-30t0-30z"/></g><path d="M30 5C41 4 52 9 55 20C58 31 55 45 45 52C35 58 20 57 11 48C3 40 3 25 9 16C14 9 21 6 30 5Z" fill="none" stroke="#dfe8ff" stroke-opacity=".75" stroke-width="1.5"/><ellipse cx="20" cy="17" rx="6" ry="3.6" transform="rotate(-38 20 17)" fill="#fff"/></svg>
+      <div><h3>The big blob is the money sent</h3><p>The biggest transfers fly into it. A wider colour means more money moved on that chain.</p></div></li>
+    <li><svg viewBox="0 0 60 60" aria-hidden="true"><path fill="#1a35c8" fill-opacity=".5" d="M2 20q7-6 14 0t14 0 14 0 14 0v30a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8z"/><path fill="none" stroke="#dfe8ff" stroke-width="1.8" stroke-linecap="round" d="M2 20q7-6 14 0t14 0 14 0 14 0"/><circle cx="15" cy="35" r="7" fill="url(#gb)"/><circle cx="12.6" cy="32.3" r="1.2" fill="#fff"/><circle cx="33" cy="32" r="5" fill="url(#gg)"/><circle cx="31.3" cy="30.1" r="0.9" fill="#fff"/><circle cx="46" cy="38" r="6.5" fill="url(#gb)"/><circle cx="43.8" cy="35.5" r="1.1" fill="#fff"/><circle cx="29" cy="47" r="7" fill="url(#gb)"/><circle cx="26.6" cy="44.3" r="1.2" fill="#fff"/><circle cx="12" cy="50" r="4" fill="url(#gp)"/><circle cx="10.6" cy="48.5" r="0.7" fill="#fff"/><circle cx="46" cy="51" r="4" fill="url(#gg)"/><circle cx="44.6" cy="49.5" r="0.7" fill="#fff"/></svg>
+      <div><h3>The pool shows the busiest chain</h3><p>Every drop lands here. The colour you see most is the chain with the most transactions.</p></div></li>
+    <li><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="25" cy="24" r="20" fill="none" stroke="#dfe8ff" stroke-opacity=".35" stroke-width="1.5"/><circle cx="25" cy="24" r="12" fill="url(#gb)"/><path fill="#fff" stroke="#0e0e18" stroke-width="2" stroke-linejoin="round" d="M27 25l25 11-11 4-5 11z"/></svg>
+      <div><h3>Play with it</h3><p id="play"></p></div></li>
+  </ul>
+  <p class="note"><span id="sol"></span>Money means USDC, ETH, POL and SOL only, one transfer per transaction. Failed transactions count too, and tiny shares of the blob are drawn a little wider. Made with <a href="https://github.com/anomalyco/blood" target="_blank" rel="noopener">Blood</a>. <a href="https://github.com/nitinmittal23/blue-blood" target="_blank" rel="noopener">See the code</a></p>
 </section>
 <script>
 {
@@ -180,8 +194,6 @@ function put(x, y, vx, vy, tag, kind = 0, home = null) {
 
 // ---- The big drop. ----
 const big = { x: 0, y: 0, r: 5, lean: 0, dip: 0, beat: 0, size: 0.8, want: 0.8, fit: 1, homes: [], across: [], shares: CHAINS.map(() => 0) };
-/** Half the drop's width at height `t`, from -1 at the tip to 1 at the bottom. */
-const girth = t => { const a = Math.acos(clamp(-t, -1, 1)); return Math.sin(a) * Math.sin(a / 2) ** 1.6 * 1.12; };
 
 function resize() {
   // A big monitor shows more drops, not bigger ones.
@@ -194,15 +206,16 @@ function resize() {
   look();
   count = 0;
   const narrow = innerWidth <= 700;
-  big.r = narrow ? 4.7 : clamp(Math.min(w * 0.2, h * 0.17), 5, 9);
+  big.r = narrow ? 4.4 : clamp(Math.min(w * 0.18, h * 0.15), 4.6, 8);
   big.x = w / 2;
   big.homes = [];
-  for (let y = -1, odd = 0; y < 1; y += GAP * 0.87 / (big.r * 1.3), odd ^= 1)
-    for (let x = -1.2 + odd * GAP / big.r / 2; x < 1.2; x += GAP / big.r) if (Math.abs(x) < girth(y)) big.homes.push([x, y]);
+  for (let y = -1, odd = 0; y < 1; y += GAP * 0.87 / big.r, odd ^= 1)
+    for (let x = -1.2 + odd * GAP / big.r / 2; x < 1.2; x += GAP / big.r) if (Math.hypot(x, y) < 1) big.homes.push([x, y]);
+  big.rim = big.r;
   big.across = big.homes.map(p => p[0]).sort((a, b) => a - b);
   held = big.homes.length;
   place();
-  for (const [x, y] of big.homes) put(big.x + x * big.r, big.y + y * big.r * 1.3, 0, 0, 0, 1, [0, 0]);
+  for (const [x, y] of big.homes) put(big.x + x * big.r, big.y + y * big.r, 0, 0, 0, 1, [0, 0]);
   if (old) for (let i = 0; i < old.n; i++) if (old.u[i * 8 + 6] !== 1) put(old.b[i * 8] * w / old.w, h - (old.h - old.b[i * 8 + 1]), 0, 0, old.u[i * 8 + 7], old.u[i * 8 + 6], [old.b[i * 8 + 4], old.b[i * 8 + 5]]);
   // The pool isn't empty when you arrive. Its colours are in the chains' usual proportions.
   if (!old) for (let y = h - 0.2; y > h * 0.87; y -= GAP * 0.87) for (let x = Math.random() * GAP; x < w; x += GAP) { put(x, y, 0, 0, anyChain()); F[beads / 4 + count * 8 - 3] = -1; }
@@ -215,7 +228,7 @@ function place() {
   const above = $('cards').getBoundingClientRect().bottom / unit;
   const room = h * 0.77 - above;
   big.y = above + room / 2;
-  big.fit = clamp((room - 3) / (big.r * 2.9), 0.5, 1);
+  big.fit = clamp((room - 3) / (big.r * 2.7), 0.5, 1);
 }
 
 // ---- One comparison: every chosen chain starts at zero at the same moment. ----
@@ -252,7 +265,7 @@ function recolour() {
     const p = beads / 4 + k * 8, from = U[p + 7] & 7;
     if (U[p + 6] !== 0 || state[from].on) continue;
     // A free bead's second home number is the chain it is turning from, plus one.
-    U[p + 7] = anyChain(); F[p + 5] = from + 1; any = true;
+    U[p + 7] = anyChain(); F[p + 5] = from + 1 - (F[p + 5] < -1.5 ? FAR : 0); any = true;
   }
   if (any) turn = calm ? 1 : 0;
 }
@@ -305,10 +318,12 @@ function heard(m) {
   if (openedAt) schedule(i, m, now); else s.early = m;
 }
 
-/** A place for rain: anywhere but over the big drop, so nothing seems to leak out of it. */
-function beside() {
-  const gap = big.r * 1.35, x = Math.random() * (w - 2 * gap);
-  return x < big.x - gap ? x : x + 2 * gap;
+/** Rain falls over the whole width, some of it far behind. Over the big drop all of it does, so it passes behind.
+    A far drop's second home number is `FAR` lower until it lands. */
+const FAR = 20;
+function fall(tag) {
+  const x = Math.random() * w, far = Math.abs(x - big.x) < big.r * 1.35 || Math.random() < 0.4;
+  put(x, 0, 0, 0.06 + Math.random() * 0.16, tag, 0, [Math.random(), far ? -FAR : 0]);
 }
 /** A drop of `n` beads on its way to the big one. */
 function blob(x, n, vx, tag) {
@@ -324,7 +339,7 @@ function rain(i, n, tx, counted = true) {
   if (counted) s.count += n;
   s.owed += n / perDrop;
   // After a stall everything is due at once. It is all counted, but only so much falls, or it would hang there as a sheet.
-  for (; s.owed >= 1; s.owed--) if (pouring-- > 0) put(beside(), 0, 0, 0.06 + Math.random() * 0.16, tx ? remember(i, tx) : i);
+  for (; s.owed >= 1; s.owed--) if (pouring-- > 0) fall(tx ? remember(i, tx) : i);
 }
 function pour(now, dt) {
   pouring = Math.min(pouring + dt * 0.4, 9);
@@ -380,17 +395,26 @@ let flying = 0, flownAt = 0;
 /** Waves around the big drop, with 2 to 5 bumps each. Each is a damped spring. */
 const waves = [2, 3, 4, 5].map(k => ({ k, c: 0, s: 0, vc: 0, vs: 0 }));
 
+/** How far the big drop's liquid reaches in each direction. It is squeezed, so it reaches further than its beads' own places. */
+const rims = new Float32Array(48), toward = (dx, dy) => Math.floor((Math.atan2(dy, dx) / Math.PI + 1) * 24) % 48;
 /** One look at every bead: who reached the big drop, where the named drops are, and what is under the pointer. */
 function watch() {
   const found = new Map();
   let under = null, near = 1.5, joined = 0, mark = null;
   loose = flying = 0;
+  const cx = big.x + big.lean, cy = big.y + big.dip;
+  rims.fill(0);
+  for (let i = 0; i < held; i++) {
+    const p = beads / 4 + i * 8, dx = F[p] - cx, dy = F[p + 1] - cy, s = toward(dx, dy);
+    rims[s] = Math.max(rims[s], Math.min(big.r * 1.7, Math.hypot(dx, dy)));
+  }
+  big.rim += (rims.reduce((a, b) => a + b, 0) / 48 + 0.3 - big.rim) * 0.1;
   for (let i = 0; i < count; i++) {
     const p = beads / 4 + i * 8, x = F[p], y = F[p + 1], kind = U[p + 6], tag = U[p + 7];
     if (kind === 2) {
-      F[p + 4] = big.x + big.lean; F[p + 5] = big.y + big.dip;
+      F[p + 4] = cx; F[p + 5] = cy;
       const dx = x - F[p + 4], dy = y - F[p + 5];
-      if ((dx / wide()) ** 2 + (dy / tall()) ** 2 < 1) {
+      if (Math.hypot(dx, dy) < rims[toward(dx, dy)] + 0.5) {
         // Touching: it is part of the big drop now, and sinks in from where it hit.
         U[p + 6] = 3; F[p + 4] += dx * 0.45; F[p + 5] += dy * 0.45;
         land(known.get(tag >>> 3), Math.atan2(dy, dx));
@@ -401,13 +425,14 @@ function watch() {
     if (kind === 0) {
       loose++;
       // -1 in a free bead's second home number means it has landed.
+      if (F[p + 5] < -1.5 && y > level - 0.2) F[p + 5] += FAR;
       if (F[p + 5] === 0 && y > level - 2.5 && (F[p + 1] - F[p + 3] < 0.2 || y > level + 0.6)) { F[p + 5] = -1; if (y < level + 2.5) splash(x, y, tag & 7); }
     }
     else if (kind > 1) flying++;
     if (picked && tag === picked) mark = { x, y };
-    if (over) { const d = Math.hypot(x - over.x, y - over.y); if (d < near) { near = d; under = { kind, tag, x, y }; } }
+    if (over && !(kind === 0 && F[p + 5] < -1.5 && Math.hypot(x - big.x, y - big.y) < big.rim)) { const d = Math.hypot(x - over.x, y - over.y); if (d < near) { near = d; under = { kind, tag, x, y }; } }
   }
-  count = drop.drop_absorb(beads, count, big.x + big.lean, big.y + big.dip, wide() * 0.68, tall() * 0.68, 1 + Math.ceil(joined / 12)) >>> 0;
+  count = drop.drop_absorb(beads, count, cx, cy, big.rim * 0.8, big.rim * 0.8, 1 + Math.ceil(joined / 10)) >>> 0;
   $('mark').hidden = !mark;
   if (mark) $('mark').style.translate = `${mark.x * unit}px ${mark.y * unit}px`;
   // An amount shows beside its drop only where it has room: clear of the others, the big drop and the cards.
@@ -426,7 +451,6 @@ function watch() {
   }
   return under;
 }
-const wide = () => big.r * big.size * 0.98, tall = () => big.r * big.size * 1.3;
 function land(tx, angle) {
   if (!tx || tx.landed) return;
   tx.landed = true;
@@ -514,9 +538,8 @@ function tally(now) {
   // Each chain's largest transfers fly into the big drop: its lowest bar that lets its share of about four a second through.
   moneyDrops = moneyDrops.filter(m => now - m.at < 10000);
   if (elapsed > 3000) for (const i of on) state[i].bar = [10, 100, 1000, 10000].find(n => moneyDrops.filter(m => m.i === i && m.usd >= n).length < Math.min(10, elapsed / 1000) * 4 / on.length) ?? 100000;
-  $('scale').textContent = `Every drop of rain is ${perDrop === 1 ? 'one transaction' : `${perDrop} transactions`}, on every chain, so the pool holds them in their real proportions. About a quarter of them stay whole there, the same share for every chain, and the rest are the liquid around them. Change the chains and all of them start counting again from zero, at the same moment.`;
-  $('flow').textContent = `Each chain’s biggest transfers fly into the big drop, which shows all the money sent since the start. Its colours are split by each chain’s share of that money. Very small shares are drawn a little bigger so you can see them.`;
-  $('sol').textContent = state[0].on ? `Solana is too busy to load in full here. Its count runs at the speed the network reported for its latest minute${state[0].rate ? ` (${short(state[0].rate)} a second)` : ''}, and its money is estimated from the average of ${state[0].sampled || 'a few'} sampled blocks, about one in ${touch ? 40 : 20}.` : '';
+  $('scale').textContent = perDrop === 1 ? 'Each falling drop is one transaction' : `Each falling drop is ${perDrop} transactions`;
+  $('sol').textContent = state[0].on ? `Solana’s numbers are estimates: the count uses the network’s latest speed, and the money about 1 in ${touch ? 40 : 20} blocks. ` : '';
   $('list').replaceChildren(...biggest().map(tx => {
     const li = document.createElement('li'), a = document.createElement('a'), what = document.createElement('small');
     a.href = CHAINS[tx.i].tx + tx.hash; a.target = '_blank'; a.rel = 'noopener';
@@ -713,11 +736,14 @@ function burst(x, y) {
 }
 function shut() { picked = 0; for (const el of document.querySelectorAll('.sheet')) el.hidden = true; $('top').classList.remove('open'); }
 for (const b of document.querySelectorAll('.shut')) b.onclick = shut;
+$('play').textContent = `${touch ? 'Tap' : 'Click'} a drop to see what it is, or the blob to burst it. Change the chains and every count starts again from zero.`;
 $('how').onclick = () => { const open_ = $('about').hidden; shut(); $('about').hidden = !open_; };
 addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
 
 // ---- Drawing. Beads are splatted into a field, the field is blurred, and one shader lights the result. ----
 const gl = canvas.getContext('webgl2', { antialias: false, alpha: false });
+/** Anything that isn't a sound colour becomes black, in that one dot only. */
+const SOUND = 'vec3 sound(vec3 c){return vec3(c.r>=0.&&c.r<64.?c.r:0.,c.g>=0.&&c.g<64.?c.g:0.,c.b>=0.&&c.b<64.?c.b:0.);}';
 const half = gl && (gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'));
 const VERT = `#version 300 es
 in vec2 p;out vec2 uv;void main(){uv=p*.5+.5;gl_Position=vec4(p,0,1);}`;
@@ -745,6 +771,7 @@ float pull=1.+smoothstep(.06,.42,fast)*(who.x==1u?0.:.62);way=vec3(fast>.001?v/f
 uint c=who.x==1u?9u:who.y&7u; // The big drop's own beads have no chain: the light shader splits them.
 tint=vec4(c==0u,c==1u,c==2u,c==3u);ink=vec4(1.,c==4u,who.x>0u?.5:home.x,who.x>0u?1.:0.);
 // Liquid that was another chain's turns its colour in a wave that spreads from below the big drop.
+if(who.x==0u&&home.y<-1.5)gl_Position=vec4(2,2,2,1); // Rain far behind is drawn on its own.
 if(who.x==0u&&home.y>.5){uint o=uint(home.y+.5)-1u;float k=smoothstep(0.,.5,turn*1.45-abs(p.x/tank.x-.5)-home.x*.4);tint=mix(vec4(o==0u,o==1u,o==2u,o==3u),tint,k);ink.g=mix(float(o==4u),ink.g,k);}}`,
   `in vec4 ink,tint;in vec3 way;layout(location=0) out vec4 o;layout(location=1) out vec4 t;void main(){vec2 q=gl_PointCoord*2.-1.;q=vec2(dot(q,vec2(-way.y,way.x))*way.z*sqrt(way.z),dot(q,way.xy));q.x*=1.+(way.z-1.)*1.1*smoothstep(.35,-.9,q.y); // thin at the tail
 float k=max(0.,1.-dot(q,q));k*=k*k;o=ink*k;t=tint*k;}`);
@@ -753,6 +780,7 @@ for(int i=1;i<=4;i++){float k=i==1?.16:i==2?.12:i==3?.08:.04;o+=(texture(t,uv+d*
 const light = half && program(VERT, `in vec2 uv;out vec4 o;
 uniform sampler2D near,mid,far,nearT,farT;uniform float cut[6];uniform vec3 ink[20];uniform vec3 mean;uniform vec2 tank,px;uniform vec4 big;uniform float time,level;
 const float EDGE=.55;
+${SOUND}
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);
   return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
@@ -760,8 +788,9 @@ float edge(vec2 q){return sqrt(smoothstep(EDGE*.6,3.,texture(near,q).r))*.3+smoo
 // The colour at a depth (0 thin, 1 thick, 2 deep, 3 lit through) of a mix of the five chains.
 vec3 tone(float w[5],int d){vec3 c=vec3(0);for(int i=0;i<5;i++)c+=ink[i*4+d]*w[i];return c;}
 void mixof(sampler2D f,sampler2D t,vec2 q,out float w[5]){vec4 a=texture(t,q);w[0]=a.r;w[1]=a.g;w[2]=a.b;w[3]=a.a;w[4]=texture(f,q).g;}
-// Liquids of two chains meet at a soft edge instead of turning to mud.
-void settle(inout float w[5]){float s=0.,all=1e-12;for(int i=0;i<5;i++)all+=w[i];for(int i=0;i<5;i++){float k=w[i]/all;w[i]=k*k*sqrt(k);s+=w[i];}for(int i=0;i<5;i++)w[i]/=max(s,1e-9);}
+// Liquids of two chains meet at a soft edge instead of turning to mud. Rounding can leave a share a hair below zero,
+// whose root is no number at all, and the glow then smears that one dot into a black block.
+void settle(inout float w[5]){float s=0.,all=1e-12;for(int i=0;i<5;i++)all+=w[i];for(int i=0;i<5;i++){float k=max(0.,w[i]/all);w[i]=k*k*sqrt(k);s+=w[i];}for(int i=0;i<5;i++)w[i]/=max(s,1e-9);}
 float lamp(vec2 r,vec2 at,vec2 size,float soft){return 1.-smoothstep(1.-soft,1.+soft,length((r-at)/size));}
 vec3 room(vec2 q){ // The set behind: near-black, with a hazy light from above.
   float beam=exp(-pow((q.x-.5)*(2.9-q.y*1.5),2.)*3.)*smoothstep(-.15,1.1,q.y);
@@ -791,14 +820,14 @@ void main(){
     vec2 g=vec2(edge(q+vec2(e.x,0))-edge(q-vec2(e.x,0)),edge(q+vec2(0,e.y))-edge(q-vec2(0,e.y)))*7.;
     vec3 n=normalize(vec3(-g,1.));
     // The big drop is lit as one round body, with the liquid's own wobble on top.
-    vec2 s=from/vec2(1.12,1.32);s.y-=.18;s.y=-s.y;
+    vec2 s=from/1.04;s.y=-s.y;
     float rr=clamp(dot(s,s),0.,.98);
-    n=normalize(mix(n,normalize(vec3(s,sqrt(1.-rr))+vec3(n.xy*.7,0.)),held*.86*(1.-smoothstep(.85,1.2,length(s)))));
+    n=normalize(mix(n,normalize(vec3(s,sqrt(1.-rr))+vec3(n.xy*.42,0.)),held*.9*(1.-smoothstep(.85,1.2,length(s)))));
     float thick=smoothstep(.5,2.4,a.r);
     float w5[5];mixof(near,nearT,q,w5);
     float own=w5[0]+w5[1]+w5[2]+w5[3]+w5[4],free=max(0.,a.r-own),at=from.x+.055*sin(from.y*3.6+time*.8)+.028*sin(from.y*8.3-time*1.27);
     // The big drop's share for each chain is a band across it, with a wavy edge.
-    for(int i=0;i<5;i++)w5[i]+=free*(smoothstep(-.035,.035,at-cut[i])-smoothstep(-.035,.035,at-cut[i+1]));
+    for(int i=0;i<5;i++)w5[i]+=free*max(0.,smoothstep(-.035,.035,at-cut[i])-smoothstep(-.035,.035,at-cut[i+1]));
     // The pool's liquid takes the average colour around it. The drops drawn inside it keep their own.
     if(body>.01){float soft[5],all=1e-6;mixof(far,farT,q,soft);for(int i=0;i<5;i++)all+=soft[i];for(int i=0;i<5;i++)w5[i]=mix(w5[i],soft[i]/all,body);}
     settle(w5);
@@ -811,7 +840,7 @@ void main(){
       one=mix(thin,full,thick)*(.2+lit*lit*1.5);
       one+=sky*pow(clamp(dot(n.xy,normalize(vec2(.42,-.9))),0.,1.),2.2)*.95+full*exp(-dot(s-vec2(.12,-.35),s-vec2(.12,-.35))*5.)*.5;
       one+=mix(sky,vec3(1),.12)*((1.-smoothstep(EDGE,1.35,a.r))*.8+fres*.3);
-      one+=vec3(.93,.96,1.)*(lamp(r,vec2(-.6,.6),vec2(.24,.19),.24)+lamp(r,vec2(-.27,.83),vec2(.07,.045),.2)*.8+lamp(r,vec2(.74,.25),vec2(.06,.29),.25)*.5)*(.6+.4*thick);
+      one+=vec3(.93,.96,1.)*(lamp(r,vec2(-.6,.6),vec2(.17,.125),.2)+lamp(r,vec2(-.27,.83),vec2(.07,.045),.2)*.8+lamp(r,vec2(.74,.25),vec2(.06,.29),.25)*.5)*(.6+.4*thick);
     }
     // Rain: small glass drops. Light enters at the top, crosses, and lights the bottom.
     vec3 rain=vec3(0);
@@ -838,7 +867,7 @@ void main(){
     col=mix(mix(rain,pool,body),one,held);
     col=mix(bg,col,in_);
   }
-  o=vec4(col,1.);}`);
+  o=vec4(sound(col),1.);}`);
 // The drops themselves: the ones that collected in the pool, and the splash and ripple where each new one lands.
 const GLASS = `flat in vec3 thin,full,sky;flat in vec2 look;out vec4 o;
 void main(){vec2 q=gl_PointCoord*2.-1.;float aa=look.y;
@@ -860,14 +889,29 @@ layout(location=0) in vec2 p;layout(location=1) in vec2 home;layout(location=2) 
 uniform vec2 tank;uniform float scale,turn,first,level;uniform sampler2D mid;${PALETTE}
 void main(){paint(who.y&7u);look=vec2(0);gl_Position=vec4(2,2,2,1);gl_PointSize=1.;
   // About one in four stays whole. The rest are the clear liquid between them. The same share of every chain, so the mix stays true.
-  if(who.x!=0u||home.x>.26)return;
+  if(who.x!=0u||home.x>.26||home.y<-1.5)return;
   if(home.y>.5){int o=int(home.y+.5)-1;float k=smoothstep(0.,.5,turn*1.45-abs(p.x/tank.x-.5)-home.x*.4);thin=mix(ink[o*4],thin,k);full=mix(ink[o*4+1],full,k);sky=mix(ink[o*4+3],sky,k);}
   float deep=textureLod(mid,vec2(p.x/tank.x,1.-p.y/tank.y),0.).r,s=.19+.34*fract(home.x*37.7),d=clamp((p.y-level)/(tank.y-level),0.,1.);
   thin*=1.-d*.55;full*=1.-d*.55;sky*=1.-d*.6;
   // The oldest shrink away before they leave.
   s*=smoothstep(1.3,2.3,deep)*smoothstep(0.,300.,float(gl_VertexID)-first);
   if(s<.05)return;
-  gl_PointSize=s*2.*scale;look=vec2(1,min(.5,2.4/gl_PointSize));gl_Position=vec4(p.x/tank.x*2.-1.,1.-p.y/tank.y*2.,0,1);}`, GLASS);
+  gl_PointSize=s*2.*scale;
+  // Deeper ones, and ones further back, are more under water.
+  look=vec2((1.-d*.5)*(1.-.4*fract(home.x*91.3)),min(.5,2.4/gl_PointSize));gl_Position=vec4(p.x/tank.x*2.-1.,1.-p.y/tank.y*2.,0,1);}`, GLASS);
+// Rain behind everything: smaller, dimmer drops, hidden wherever there is liquid in front of them.
+const behind = half && program(`#version 300 es
+layout(location=0) in vec2 p;layout(location=1) in vec2 home;layout(location=2) in uvec2 who;
+uniform vec2 tank;uniform float scale,turn;${PALETTE}
+void main(){paint(who.y&7u);gl_Position=vec4(2,2,2,1);gl_PointSize=1.;look=vec2(0);
+  if(who.x!=0u||home.y>-1.5)return;
+  if(home.y>-19.5){int o=int(home.y+20.5)-1;thin=mix(ink[o*4],thin,turn);full=mix(ink[o*4+1],full,turn);sky=mix(ink[o*4+3],sky,turn);}
+  look=vec2(mix(.4,.75,home.x),0);gl_PointSize=mix(.62,1.,home.x)*scale;gl_Position=vec4(p.x/tank.x*2.-1.,1.-p.y/tank.y*2.,0,1);}`,
+  `flat in vec3 thin,full,sky;flat in vec2 look;uniform sampler2D near;uniform vec2 size;out vec4 o;
+void main(){vec2 q=gl_PointCoord*2.-1.;float wide=.4*sqrt(max(0.,1.-q.y*q.y))*pow((1.+q.y)*.5,.8),x=abs(q.x)/max(wide,.001);
+  float a=(1.-smoothstep(.7,1.,x))*(1.-smoothstep(.3,.6,texture(near,gl_FragCoord.xy/size).r))*look.x;if(a<=.003)discard;
+  vec3 c=mix(full*.35,mix(full,thin,.6),smoothstep(-.4,.8,q.y))+sky*smoothstep(.45,.95,q.y)*.5+vec3(.7)*(1.-smoothstep(.0,.11,length(q-vec2(-.1,.1))));
+  o=vec4(c*a,a);}`);
 const spray = half && program(`#version 300 es
 layout(location=0) in vec4 a;layout(location=1) in vec4 b;
 uniform vec2 tank;uniform float scale,time;${PALETTE}
@@ -878,10 +922,11 @@ void main(){float age=(time-b.x)/b.y;paint(uint(b.z));gl_Position=vec4(2,2,2,1);
   else{p+=a.zw*t+vec2(0,.5*46.*t*t);gl_PointSize=max(2.,b.w*(1.-age*.6)*2.*scale);look=vec2(1.-age*age,min(.6,2.4/gl_PointSize));}
   gl_Position=vec4(p.x/tank.x*2.-1.,1.-p.y/tank.y*2.,0,1);}`, GLASS);
 // Last look: bloom, a touch of colour fringing, vignette and grain.
-const spark = half && program(VERT, `in vec2 uv;out vec4 o;uniform sampler2D t;void main(){vec3 c=texture(t,uv).rgb;float l=max(c.r,max(c.g,c.b)),white=min(c.r,min(c.g,c.b));o=vec4(c*smoothstep(.25,.8,white)+c*smoothstep(.85,1.4,l)*.22,1.);}`);
-const finish = half && program(VERT, `in vec2 uv;out vec4 o;uniform sampler2D t,glow;uniform float time;void main(){
+const spark = half && program(VERT, `in vec2 uv;out vec4 o;uniform sampler2D t;${SOUND}void main(){vec3 c=sound(texture(t,uv).rgb);float l=max(c.r,max(c.g,c.b)),white=min(c.r,min(c.g,c.b));o=vec4(c*smoothstep(.25,.8,white)+c*smoothstep(.85,1.4,l)*.22,1.);}`);
+const finish = half && program(VERT, `in vec2 uv;out vec4 o;uniform sampler2D t,glow;uniform float time;${SOUND}void main(){
   vec2 v=uv-.5,d=v*dot(v,v)*.0015;
-  vec3 c=vec3(texture(t,uv+d).r,texture(t,uv).g,texture(t,uv-d).b)+texture(glow,uv).rgb*.4;
+  vec3 c=vec3(texture(t,uv+d).r,texture(t,uv).g,texture(t,uv-d).b)+sound(texture(glow,uv).rgb)*.4;
+  c=sound(c);
   c*=1.-dot(v,v)*.85;
   c=pow(c/(1.+max(vec3(0.),c-1.)*.6),vec3(.86));
   c+=(fract(sin(dot(gl_FragCoord.xy+fract(time)*61.,vec2(12.9898,78.233)))*43758.5453)-.5)*.014;
@@ -983,10 +1028,14 @@ function draw(now) {
   ['near', 'mid', 'far', 'nearT', 'farT'].forEach((k, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, layers[k].tex); gl.uniform1i(light.u[k], i); });
   gl.uniform3fv(light.u['ink[0]'], INK); gl.uniform1fv(light.u['cut[0]'], cuts()); gl.uniform3fv(light.u.mean, mean());
   gl.uniform2f(light.u.tank, w, h); gl.uniform2f(light.u.px, 1 / w / 14, 1 / h / 14); gl.uniform1f(light.u.level, level);
-  gl.uniform4f(light.u.big, big.x + big.lean, big.y + big.dip, big.r * big.size, 0); gl.uniform1f(light.u.time, calm ? 0 : now / 1000 % 4000);
+  gl.uniform4f(light.u.big, big.x + big.lean, big.y + big.dip, big.rim, 0); gl.uniform1f(light.u.time, calm ? 0 : now / 1000 % 4000);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
   // The drops, straight onto the picture at full sharpness.
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  gl.useProgram(behind.g); gl.bindVertexArray(dots);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, layers.near.tex); gl.uniform1i(behind.u.near, 0);
+  gl.uniform3fv(behind.u['ink[0]'], INK); gl.uniform2f(behind.u.tank, w, h); gl.uniform1f(behind.u.scale, layers.scene.x / w); gl.uniform1f(behind.u.turn, turn); gl.uniform2f(behind.u.size, layers.scene.x, layers.scene.y);
+  gl.drawArrays(gl.POINTS, 0, count);
   gl.useProgram(gems.g); gl.bindVertexArray(dots);
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, layers.mid.tex); gl.uniform1i(gems.u.mid, 0);
   gl.uniform3fv(gems.u['ink[0]'], INK); gl.uniform2f(gems.u.tank, w, h); gl.uniform1f(gems.u.scale, layers.scene.x / w); gl.uniform1f(gems.u.turn, turn); gl.uniform1f(gems.u.first, held); gl.uniform1f(gems.u.level, level);
@@ -1019,6 +1068,8 @@ document.onvisibilitychange = () => { if (paused) return; if (document.hidden) t
 // ---- One frame. ----
 /** Moves the places the big drop's beads want to be: it breathes, beats when it sheds, and leans to the pointer. */
 let ticks = 0;
+/** Slow swellings that wander round the outline, so it keeps changing like an amoeba's: how many, how far, how fast, and where from. */
+const LOBES = [[2, 0.075, 0.00043, 0.4], [3, 0.07, -0.00056, 2.1], [4, 0.04, 0.00071, 4], [5, 0.026, -0.00092, 5.2]];
 function moveBig(now, dt) {
   const breath = calm ? 0 : Math.sin(now / 900) * 0.018, near = over && !calm;
   const dx = near ? over.x - big.x : 0, dy = near ? over.y - big.y : 0, d = Math.hypot(dx, dy) + 0.01;
@@ -1037,15 +1088,14 @@ function moveBig(now, dt) {
       v.c += v.vc; v.s += v.vs;
     }
   }
-  const sx = big.r * big.size * (1 + breath - big.beat * -0.05), sy = big.r * big.size * 1.3 * (1 - breath + big.beat * 0.05);
+  const sx = big.r * big.size * (1 + breath - big.beat * -0.05), sy = big.r * big.size * (1 - breath + big.beat * 0.05);
   for (let i = 0; i < held; i++) {
     const p = beads / 4 + i * 8;
     let [x, y] = big.homes[i];
     const angle = Math.atan2(y, x);
     let bump = 1;
     for (const v of waves) bump += v.c * Math.cos(v.k * angle) + v.s * Math.sin(v.k * angle);
-    // The tip moves less, so it stays a drop.
-    bump = 1 + (bump - 1) * (1 - 0.7 * Math.exp(-(((angle + Math.PI / 2) / 0.6) ** 2)));
+    if (!calm) for (const [k, size, speed, from] of LOBES) bump += size * Math.sin(k * angle + from + now * speed) * (0.7 + 0.3 * Math.sin(now * speed * 0.61 + from * 2));
     x *= bump; y *= bump;
     // The near side follows the pointer more than the far side, so the drop stretches.
     const pull = 1 + (x * dx + y * dy) / d * 0.9;
@@ -1070,10 +1120,10 @@ function frame(now) {
     if (now - counted > 90) { counted = now; count_(); }
     total.shown += (total.to - total.shown) * 0.2;
     $('sum').textContent = money(Math.round(total.shown));
-    $('total').style.left = (big.x + big.lean) * unit + 'px'; $('total').style.top = (big.y + big.dip + big.r * 0.25) * unit + 'px';
+    $('total').style.left = (big.x + big.lean) * unit + 'px'; $('total').style.top = (big.y + big.dip) * unit + 'px';
     if (turn < 1) {
       turn = Math.min(1, turn + dt / 2200);
-      if (turn === 1) for (let k = held; k < count; k++) if (U[beads / 4 + k * 8 + 6] === 0 && F[beads / 4 + k * 8 + 5] > 0) F[beads / 4 + k * 8 + 5] = -1;
+      if (turn === 1) for (let k = held; k < count; k++) if (U[beads / 4 + k * 8 + 6] === 0 && F[beads / 4 + k * 8 + 5] !== 0) F[beads / 4 + k * 8 + 5] = F[beads / 4 + k * 8 + 5] < -1.5 ? -FAR : -1;
     }
     const room = Math.min(MOST - held - 1200, w * h * full / 0.135), over_ = loose - room;
     // The oldest go first, wherever they lie in the pool, so its colours stay true to the rain.
