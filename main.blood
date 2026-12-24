@@ -24,7 +24,8 @@ pub struct Bead {
     /// Where the bead wants to be. Free beads ignore it.
     pub home_x: f32
     pub home_y: f32
-    /// 0 when the bead is free, 1 when it is part of the big drop, 2 when it is on its way there.
+    /// 0 when the bead is free, 1 when it is part of the big drop, 2 when it is on its way there,
+    /// 3 when it has just joined and is sinking in.
     pub held: u32
     /// The transaction it came from, with its kind in the low two bits.
     pub tag: u32
@@ -69,10 +70,10 @@ pub fn step(mut beads: [Bead], mut starts: [u32], mut order: [u32], cols: u32, w
         let b = beads[i]
         let vx = (b.x - b.was_x) * 0.996
         let vy = (b.y - b.was_y) * 0.996
-        if b.held == 1 {
+        if b.held == 1 || b.held == 3 {
             // A soft spring home, so the big drop wobbles instead of snapping back.
-            vx = vx * 0.955 + (b.home_x - b.x) * 0.015
-            vy = vy * 0.955 + (b.home_y - b.y) * 0.015
+            vx = vx * 0.95 + (b.home_x - b.x) * 0.012
+            vy = vy * 0.95 + (b.home_y - b.y) * 0.012
         } else if b.held == 2 {
             // Drawn home at a steady rate, however far away it is.
             let dx = b.home_x - b.x
@@ -194,14 +195,18 @@ pub fn drain(mut beads: [Bead], depth: f32, most: u32) -> u32 {
     kept.to_u32()
 }
 
-/// Removes the travelling beads that have reached the oval around (`x`, `y`), keeping the rest in order.
-/// Returns how many beads are left at the front of `beads`.
+/// Removes up to `most` of the beads that have joined the big drop and sunk into the oval around
+/// (`x`, `y`), keeping the rest in order. Returns how many beads are left at the front of `beads`.
 @export("drop_absorb")
-pub fn absorb(mut beads: [Bead], x: f32, y: f32, half_width: f32, half_height: f32) -> u32 {
+pub fn absorb(mut beads: [Bead], x: f32, y: f32, half_width: f32, half_height: f32, most: u32) -> u32 {
+    let gone: u32 = 0
     let kept: u64 = 0
     for i in 0..beads.len() {
         let b = beads[i]
-        if b.held == 2 && inside(b, x, y, half_width, half_height) { continue }
+        if gone < most && b.held == 3 && inside(b, x, y, half_width, half_height) {
+            gone += 1
+            continue
+        }
         beads[kept] = b
         kept += 1
     }

@@ -2,7 +2,7 @@
 
 Base, live, as blue liquid. Each drop is one real transaction. USDC and ETH flow into the big drop, which shows how much was sent in the last minute. Everything else falls into the pool. The liquid is written in [Blood](https://github.com/anomalyco/blood) and compiled to WebAssembly.
 
-- Click a drop to see its transaction. Falling drops slow down under the pointer
+- Click a drop to see its transaction
 - Point at the big drop to see what flowed in, and click it to burst it
 - Drag through the pool to push the liquid, or hold to gather it
 - Bigger amounts make bigger drops. ETH is pale and new contracts are white
