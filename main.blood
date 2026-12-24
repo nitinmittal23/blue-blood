@@ -21,10 +21,10 @@ pub struct Bead {
     pub y: f32
     pub was_x: f32
     pub was_y: f32
-    /// Where a bead of the big drop wants to be. Free beads ignore it.
+    /// Where the bead wants to be. Free beads ignore it.
     pub home_x: f32
     pub home_y: f32
-    /// 1 when the bead belongs to the big drop, 0 when it is free.
+    /// 0 when the bead is free, 1 when it is part of the big drop, 2 when it is on its way there.
     pub held: u32
     /// The transaction it came from, with its kind in the low two bits.
     pub tag: u32
@@ -73,6 +73,13 @@ pub fn step(mut beads: [Bead], mut starts: [u32], mut order: [u32], cols: u32, w
             // A soft spring home, so the big drop wobbles instead of snapping back.
             vx = vx * 0.955 + (b.home_x - b.x) * 0.015
             vy = vy * 0.955 + (b.home_y - b.y) * 0.015
+        } else if b.held == 2 {
+            // Drawn home at a steady rate, however far away it is.
+            let dx = b.home_x - b.x
+            let dy = b.home_y - b.y
+            let far = (dx * dx + dy * dy).sqrt() + 0.001
+            vx = vx * 0.972 + dx / far * gravity * 0.9
+            vy = vy * 0.972 + dy / far * gravity * 0.9
         } else {
             vy += gravity
         }
@@ -183,4 +190,25 @@ pub fn drain(mut beads: [Bead], depth: f32, most: u32) -> u32 {
         kept += 1
     }
     kept.to_u32()
+}
+
+/// Removes the travelling beads that have reached the oval around (`x`, `y`), keeping the rest in order.
+/// Returns how many beads are left at the front of `beads`.
+@export("drop_absorb")
+pub fn absorb(mut beads: [Bead], x: f32, y: f32, half_width: f32, half_height: f32) -> u32 {
+    let kept: u64 = 0
+    for i in 0..beads.len() {
+        let b = beads[i]
+        if b.held == 2 && inside(b, x, y, half_width, half_height) { continue }
+        beads[kept] = b
+        kept += 1
+    }
+    kept.to_u32()
+}
+
+@inline
+priv fn inside(b: Bead, x: f32, y: f32, half_width: f32, half_height: f32) -> bool {
+    let dx = (b.x - x) / half_width
+    let dy = (b.y - y) / half_height
+    dx * dx + dy * dy < 1.0
 }

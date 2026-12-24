@@ -16,7 +16,7 @@ priv fn random_beads(mut random: std.Tape, n: u64, width: f32, height: f32) -> V
             was_y: y + between(mut random, -2.0, 2.0)
             home_x: width / 2.0
             home_y: height / 2.0
-            held: random.pick(2).to_u32()
+            held: random.pick(3).to_u32()
             tag: i.to_u32()
         })
     }
@@ -78,6 +78,17 @@ test "draining takes only free beads from below, and keeps the rest in order" (s
         if gone < most && b.held == 0 && b.y > depth { gone += 1 } else { expected.push(b.tag) }
     }
     let left = drain(mut beads, depth, most).to_u64()
+    assert left == expected.len()
+    for i in 0..left { assert beads[i].tag == expected[i] }
+}
+
+test "the big drop absorbs only the travelling beads that reached it" (seed: u64, mut random: std.Tape) {
+    let beads = random_beads(mut random, random.pick(50), 8.0, 8.0)
+    let expected: Vec<u32> = []
+    for b in beads {
+        if b.held != 2 || !inside(b, 4.0, 4.0, 2.0, 3.0) { expected.push(b.tag) }
+    }
+    let left = absorb(mut beads, 4.0, 4.0, 2.0, 3.0).to_u64()
     assert left == expected.len()
     for i in 0..left { assert beads[i].tag == expected[i] }
 }

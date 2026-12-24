@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Blue blood</title>
-<meta name="description" content="Live transactions on the Base blockchain, falling as thick blue drops into a pool you can stir.">
+<title>Base Blood</title>
+<meta name="description" content="Base, live. Each drop is one real transaction. USDC and ETH flow into the big drop, and everything else falls into the pool.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap">
 <style>
@@ -13,37 +13,53 @@ html,body{height:100%}
 body{margin:0;overflow:hidden;background:var(--ground);color:var(--ink);font:16px/1.45 "Schibsted Grotesk",system-ui,sans-serif}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 canvas:active{cursor:grabbing}
-header{position:fixed;top:0;left:0;padding:26px 30px;max-width:380px;pointer-events:none}
+header{position:fixed;top:0;left:0;padding:26px 30px;max-width:370px;pointer-events:none;text-shadow:0 1px 8px var(--ground)}
+header::before,#top::before{content:"";position:absolute;z-index:-1;inset:0 -30px -50px 0;background:linear-gradient(var(--ground),var(--ground));opacity:.82;mask:linear-gradient(90deg,#000 65%,transparent),linear-gradient(#000 80%,transparent);mask-composite:intersect}
+#top::before{inset:-84px -28px -40px -60px;mask:linear-gradient(270deg,#000 78%,transparent),linear-gradient(#000 82%,transparent);mask-composite:intersect}
 h1{margin:0;font-size:clamp(34px,4.6vw,54px);line-height:1;font-weight:700;letter-spacing:-.035em}
-header p{margin:12px 0 0;color:var(--dim)}
-#key{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:5px;color:var(--dim)}
-#key li{display:flex;align-items:center;gap:9px}
+header p{margin:12px 0 0;color:#c4c1cb}
+#key{margin:18px 0 0;display:grid;gap:14px}
+#key h2{margin:0 0 4px;font-size:16px;font-weight:600}
+#key div div{display:flex;align-items:center;gap:9px;color:#c4c1cb}
 #key i{flex:none;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,var(--c) 34%,var(--d))}
 #key b{font-weight:600;color:var(--ink)}
-nav{position:fixed;top:24px;right:28px;display:flex;gap:8px}
+#total{position:fixed;left:0;top:0;translate:-50% -50%;text-align:center;pointer-events:none;line-height:1.15;font-size:15px;text-shadow:0 1px 10px #00004a}
+#total b{display:block;font-size:34px;font-weight:700;letter-spacing:-.03em}
+#top{position:fixed;top:84px;right:28px;width:250px}
+#top h2{margin:0 0 6px;font-size:16px;font-weight:600}
+#top ol{list-style:none;margin:0;padding:0}
+#top a{display:flex;justify-content:space-between;gap:10px;padding:7px 0;color:var(--ink);text-decoration:none;font-weight:600}
+#top a:hover{text-decoration:underline}
+#top small{font-size:15px;font-weight:400;color:#c4c1cb}
+#tip{position:fixed;z-index:2;left:0;top:0;pointer-events:none;padding:9px 13px;border-radius:12px;background:#f6f5f8;color:#0d0b14;font-size:15px;line-height:1.3;max-width:260px}
+#tip b{display:block;font-size:17px}
+#tip[hidden]{display:none}
+nav{position:fixed;z-index:1;top:24px;right:28px;display:flex;gap:8px}
 button{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--panel);color:var(--ink);font:600 16px "Schibsted Grotesk",system-ui,sans-serif;cursor:pointer}
 button:hover{background:#3b3844}
 :focus-visible{outline:3px solid #8ea2ff;outline-offset:2px}
-.sum{position:fixed;left:0;top:0;pointer-events:none;font-weight:600;font-size:17px;white-space:nowrap;text-shadow:0 1px 10px #000;animation:sum 2.6s ease-out forwards}
-@keyframes sum{0%{opacity:0;translate:0 -8px}12%{opacity:1;translate:0 0}70%{opacity:1}100%{opacity:0;translate:0 26px}}
-#card{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);width:min(420px,calc(100% - 32px));padding:18px 20px;border-radius:20px;background:#f6f5f8;color:#0d0b14;box-shadow:0 18px 60px rgb(0 0 20/.6)}
+.sum{position:fixed;left:0;top:0;pointer-events:none;font-weight:600;font-size:16px;white-space:nowrap;text-shadow:0 1px 8px #000}
+#card{position:fixed;z-index:3;left:50%;bottom:28px;transform:translateX(-50%);width:min(420px,calc(100% - 32px));padding:18px 20px;border-radius:20px;background:#f6f5f8;color:#0d0b14;box-shadow:0 18px 60px rgb(0 0 20/.6)}
 #card[hidden]{display:none}
 #card h2{margin:0 44px 4px 0;font-size:25px;line-height:1.15;letter-spacing:-.02em}
 #card p{margin:0 0 10px}
 #card a{color:#0000e6;font-weight:600}
 #shut{position:absolute;top:8px;right:8px;width:44px;padding:0;background:none;color:#0d0b14;font-size:24px}
-@media(max-width:700px){header{padding:20px;max-width:none;right:0}header p{max-width:230px;font-size:15px}#key{margin-top:14px;font-size:14px;gap:3px}nav{top:16px;right:16px}#card{bottom:16px}}
-@media(prefers-reduced-motion:reduce){.sum{animation-timing-function:step-end}}
+@media(max-width:700px){header{padding:18px 16px;max-width:none;right:0}header p{max-width:250px;font-size:15px}#key{margin-top:12px;grid-template-columns:1fr 1fr;font-size:14px;gap:10px}#key h2{font-size:15px}nav{top:14px;right:14px}#total{font-size:13px}#total b{font-size:23px}#card{bottom:16px}
+#top{display:none}#top::before{display:none}#top.open{z-index:2;display:block;top:auto;right:16px;left:16px;bottom:16px;width:auto;padding:16px 18px;border-radius:20px;background:#1c1a21}}
 </style>
 </head>
 <body>
-<canvas id="tank" aria-label="A big blue drop hangs over a pool. Each drop that falls is a transaction on Base."></canvas>
+<canvas id="tank" aria-label="A big blue drop hangs over a pool. USDC and ETH transactions flow into the drop, and every other transaction falls into the pool."></canvas>
 <header>
-  <h1>Blue blood</h1>
+  <h1>Base Blood</h1>
   <p id="status" role="status">Connecting to Base…</p>
-  <ul id="key"></ul>
+  <div id="key"></div>
 </header>
 <nav><button id="pause">Pause</button></nav>
+<p id="total"><b id="sum">$0</b><span id="span">sent on Base</span></p>
+<section id="top"><h2>Biggest in the last minute</h2><ol id="list"></ol></section>
+<div id="tip" hidden><b></b><span></span></div>
 <section id="card" hidden aria-live="polite">
   <button id="shut" aria-label="Close">×</button>
   <h2 id="what"></h2><p id="when"></p><a id="link" target="_blank" rel="noopener">See it on Basescan</a>
@@ -54,18 +70,20 @@ const $ = id => document.getElementById(id);
 const bytes = Uint8Array.from(atob("@@WASM@@"), c => c.charCodeAt(0));
 const drop = new WebAssembly.Instance(new WebAssembly.Module(bytes), {}).exports;
 drop.__wasm_call_ctors?.();
+const touch = matchMedia('(hover: none)').matches;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 // ---- Kinds of drop. The number is stored in the low two bits of a bead's tag. ----
 const KINDS = {
-  usdc: { at: 0, label: 'USDC moved', c: '#2a3cff', d: '#0000a8' },
+  usdc: { at: 0, label: 'USDC sent', c: '#2a3cff', d: '#0000a8' },
   eth: { at: 1, label: 'ETH sent', c: '#c3d0ff', d: '#6d86f5' },
-  other: { at: 2, label: 'Everything else', c: '#0000ff', d: '#00005c' },
+  other: { at: 2, label: 'Apps and tokens', c: '#0000ff', d: '#00005c' },
   made: { at: 3, label: 'New contracts', c: '#fff', d: '#dfe4ff' },
 };
 const seen = { usdc: 0, eth: 0, other: 0, made: 0 };
-$('key').innerHTML = Object.keys(seen).map(k => `<li style="--c:${KINDS[k].c};--d:${KINDS[k].d}"><i></i><span>${KINDS[k].label}</span> <b id="n-${k}">0</b></li>`).join('');
+const row = k => `<div style="--c:${KINDS[k].c};--d:${KINDS[k].d}"><i></i><span>${KINDS[k].label}</span> <b id="n-${k}">0</b></div>`;
+$('key').innerHTML = `<div><h2>Into the big drop</h2>${row('usdc')}${row('eth')}</div><div><h2>Into the pool</h2>${row('other')}${row('made')}</div>`;
 
 // ---- The tank. A bead is eight 32-bit numbers in the Blood module's memory; see Bead in main.blood. ----
 const MOST = 9000, SIZE = 32, GAP = 0.4;
@@ -74,19 +92,19 @@ let starts = 0, squares = 0, cols = 0, w = 0, h = 0, unit = 20, count = 0, held 
 /** Views go stale when the module's memory grows. */
 const look = () => { if (F?.buffer !== drop.memory.buffer) { F = new Float32Array(drop.memory.buffer); U = new Uint32Array(drop.memory.buffer); } };
 
-function put(x, y, vx, vy, tag, home) {
+function put(x, y, vx, vy, tag, kind = 0, home = null) {
   if (count >= MOST) return false;
   const at = beads / 4 + count++ * 8;
   F[at] = clamp(x, 0, w); F[at + 1] = clamp(y, 0, h);
   F[at + 2] = F[at] - vx; F[at + 3] = F[at + 1] - vy;
   // A free bead has no home, so that place holds a random number that gives the surface its folds.
   F[at + 4] = home ? home[0] : Math.random(); F[at + 5] = home ? home[1] : 0;
-  U[at + 6] = home ? 1 : 0; U[at + 7] = tag;
+  U[at + 6] = kind; U[at + 7] = tag;
   return true;
 }
 
 // ---- The big drop. ----
-const big = { x: 0, y: 0, r: 5, lean: 0, dip: 0, beat: 0, homes: [] };
+const big = { x: 0, y: 0, r: 5, lean: 0, dip: 0, beat: 0, size: 0.8, homes: [] };
 /** Half the drop's width at height `t`, from -1 at the tip to 1 at the bottom. */
 const girth = t => { const a = Math.acos(clamp(-t, -1, 1)); return Math.sin(a) * Math.sin(a / 2) ** 1.6 * 1.12; };
 
@@ -99,18 +117,18 @@ function resize() {
   starts = drop.blood_alloc(squares * 4, 16) >>> 0;
   look();
   count = 0;
-  big.r = clamp(Math.min(w * 0.17, h * 0.17), 4, 7.5);
-  big.x = w / 2; big.y = h * (innerWidth < 700 ? 0.46 : 0.36);
+  big.r = clamp(Math.min(w * 0.2, h * 0.17), 5, 7.5);
+  big.x = w / 2; big.y = h * (innerWidth < 700 ? 0.52 : 0.42);
   big.homes = [];
   for (let y = -1, odd = 0; y < 1; y += GAP * 0.87 / (big.r * 1.3), odd ^= 1)
     for (let x = -1.2 + odd * GAP / big.r / 2; x < 1.2; x += GAP / big.r) if (Math.abs(x) < girth(y)) big.homes.push([x, y]);
   held = big.homes.length;
-  for (const [x, y] of big.homes) put(big.x + x * big.r, big.y + y * big.r * 1.3, 0, 0, 2, [0, 0]);
+  for (const [x, y] of big.homes) put(big.x + x * big.r, big.y + y * big.r * 1.3, 0, 0, 2, 1, [0, 0]);
   if (old) {
-    for (let i = 0; i < old.n; i++) if (!old.u[i * 8 + 6]) put(old.b[i * 8] * w / old.w, h - (old.h - old.b[i * 8 + 1]), 0, 0, old.u[i * 8 + 7]);
+    for (let i = 0; i < old.n; i++) if (old.u[i * 8 + 6] !== 1) put(old.b[i * 8] * w / old.w, h - (old.h - old.b[i * 8 + 1]), 0, 0, old.u[i * 8 + 7], old.u[i * 8 + 6], [old.b[i * 8 + 4], 0]);
   } else {
     // The pool isn't empty when you arrive. Tag 2 is nobody's transaction.
-    for (let y = h - 0.2; y > h * 0.86; y -= GAP * 0.87) for (let x = Math.random() * GAP; x < w; x += GAP) put(x, y, 0, 0, Math.sin(x * 0.42 + y * 0.9) + Math.sin(x * 0.17 - y * 1.3) > 1.25 ? 1 : 2);
+    for (let y = h - 0.2; y > h * 0.86; y -= GAP * 0.87) for (let x = Math.random() * GAP; x < w; x += GAP) put(x, y, 0, 0, 2);
   }
   glResize();
 }
@@ -128,40 +146,112 @@ function addTx(tx, at) {
   queue.push({ at, tx, tag: (id * 4 + KINDS[tx.kind].at) >>> 0, n: tx.kind === 'made' ? 6 : tx.usd ? usdBeads(tx.usd) : 1 });
 }
 
+/** A place for rain: anywhere but over the big drop, so nothing seems to leak out of it. */
+function beside() {
+  const gap = big.r * 1.3, x = Math.random() * (w - 2 * gap);
+  return x < big.x - gap ? x : x + 2 * gap;
+}
+const isMoney = tx => tx.kind === 'usdc' || tx.kind === 'eth';
 function pourQueue(now) {
   const wait = [];
   for (const q of queue) {
     if (q.at > now) { wait.push(q); continue; }
     seen[q.tx.kind]++;
-    const r = GAP * 0.56 * Math.sqrt(q.n), fromBig = q.n > 2;
-    // Amounts drip from the big drop. Everything small is rain.
-    const side = Math.random() * 2 - 1;
-    const x = fromBig ? big.x + big.lean + side * big.r * 0.62 : Math.random() * w;
-    const y = fromBig ? big.y + big.dip + big.r * (1.2 - 0.35 * side * side) : 0;
-    const vx = fromBig ? side * 0.05 + (Math.random() - 0.5) * 0.04 : 0, vy = fromBig ? 0.1 : 0.12 + Math.random() * 0.12;
+    // Money heads for the big drop. Everything else is rain.
+    const r = GAP * 0.56 * Math.sqrt(q.n), rich = isMoney(q.tx), narrow = innerWidth < 700;
+    const x = rich ? w * (narrow ? Math.random() : 0.27 + Math.random() * 0.52) : beside();
+    const vx = rich ? (Math.random() - 0.5) * 0.1 : 0, vy = 0.06 + Math.random() * 0.06;
     for (let i = 0; i < q.n; i++) {
       const d = r * Math.sqrt((i + 0.5) / q.n), a = i * 2.399963;
-      if (!put(x + d * Math.cos(a), y + d * Math.sin(a), vx, vy, q.tag)) break;
+      if (!put(x + d * Math.cos(a), r + d * Math.sin(a), vx, vy, q.tag, rich ? 2 : 0, rich ? [big.x, big.y] : null)) break;
     }
-    if (fromBig) big.beat = Math.min(1, big.beat + q.n / 170);
-    if (q.tx.usd >= 10000) name(q.tx, x, y, r, side);
+    if (q.tx.usd >= 1000 && names.size < 6) {
+      const el = document.createElement('div');
+      el.className = 'sum'; el.textContent = money(q.tx.usd); el.style.opacity = 0;
+      document.body.append(el);
+      names.set(q.tag, { el, wide: el.offsetWidth + 14 });
+    }
   }
   // A tab that fell far behind drops the oldest instead of freezing.
   queue = wait.length > 3000 ? wait.slice(-3000) : wait;
 }
 
-const money = n => n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: n < 100 ? 2 : 0 });
-/** Writes a big amount next to the drop that carries it. */
-function name(tx, x, y, r, side) {
-  if (document.querySelectorAll('.sum').length > 5) return;
-  const el = document.createElement('div');
-  el.className = 'sum';
-  el.textContent = money(tx.usd);
-  document.body.append(el);
-  const reach = big.r * 1.05 + 1, left = big.x + (side < 0 ? -reach : reach);
-  el.style.left = clamp(left * unit - (side < 0 ? el.offsetWidth : 0), 12, innerWidth - el.offsetWidth - 12) + 'px';
-  el.style.top = (y - Math.random() * big.r) * unit + 'px';
-  el.onanimationend = () => el.remove();
+const money = n => n >= 1e6 ? `$${(n / 1e6).toFixed(2)}M` : n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: n < 100 ? 2 : 0 });
+const names = new Map();
+let landed = [];
+
+/** One look at every bead: who reached the big drop, where the named drops are, and what is under the pointer. */
+function watch(now) {
+  const found = new Map();
+  let under = null, near = 1;
+  for (let i = 0; i < count; i++) {
+    const p = beads / 4 + i * 8, x = F[p], y = F[p + 1], kind = U[p + 6], tag = U[p + 7];
+    if (kind === 2) {
+      F[p + 4] = big.x + big.lean; F[p + 5] = big.y + big.dip;
+      if (((x - F[p + 4]) / wide()) ** 2 + ((y - F[p + 5]) / tall()) ** 2 < 1) land(known.get(tag >>> 2), now);
+      if (names.has(tag)) { const f = found.get(tag) ?? { x: 0, y: 0, n: 0 }; f.x += x; f.y += y; f.n++; found.set(tag, f); }
+    }
+    if (over) { const d = Math.hypot(x - over.x, y - over.y); if (d < near) { near = d; under = { kind, tag, x, y }; } }
+  }
+  count = drop.drop_absorb(beads, count, big.x + big.lean, big.y + big.dip, wide(), tall()) >>> 0;
+  // An amount shows beside its drop only where it has room: clear of the others, the big drop and the text at the sides.
+  const taken = [];
+  for (const [tag, n] of names) {
+    const f = found.get(tag);
+    if (!f) { n.el.remove(); names.delete(tag); continue; }
+    const x = f.x / f.n * unit + 12 + Math.sqrt(f.n) * unit * 0.24, y = f.y / f.n * unit - 12;
+    const free = y > 8 && x + n.wide < innerWidth - (innerWidth < 1000 ? 8 : 300) && (innerWidth >= 700 || y > 250)
+      && Math.hypot((x + n.wide / 2) / unit - big.x, (y + 12) / unit - big.y) > big.r * 1.35 + n.wide / 2 / unit
+      && (innerWidth < 700 || x > 350 || y > 330) && !taken.some(t => x < t.x + t.wide && t.x < x + n.wide && Math.abs(y - t.y) < 30);
+    n.el.style.translate = `${x}px ${y}px`;
+    n.el.style.opacity = free ? 1 : 0;
+    if (free) taken.push({ x, y, wide: n.wide });
+  }
+  return under;
+}
+const wide = () => big.r * big.size * 1.1, tall = () => big.r * big.size * 1.42;
+function land(tx, now) {
+  if (!tx || tx.landed) return;
+  tx.landed = true;
+  landed.push({ tx, at: now });
+  big.beat = Math.min(1, big.beat + 0.04 + tx.usd ** 0.4 / 200);
+}
+
+// ---- The numbers: the total inside the big drop and the list of the biggest. ----
+let opened = 0;
+function tally(now) {
+  landed = landed.filter(l => now - l.at < 60000);
+  const sum = landed.reduce((n, l) => n + l.tx.usd, 0), secs = Math.min(60, Math.round((now - opened) / 1000));
+  $('sum').textContent = money(Math.round(sum));
+  $('span').textContent = secs < 60 ? `sent in ${secs} seconds` : 'sent in the last minute';
+  big.want = clamp(0.62 + 0.075 * Math.log10(1 + sum), 0.8, 1.12);
+  const best = [...landed].sort((a, b) => b.tx.usd - a.tx.usd).slice(0, 5);
+  $('list').replaceChildren(...best.map(l => {
+    const li = document.createElement('li'), a = document.createElement('a'), what = document.createElement('small');
+    a.href = 'https://basescan.org/tx/' + l.tx.hash; a.target = '_blank'; a.rel = 'noopener';
+    what.textContent = `${l.tx.kind === 'usdc' ? 'USDC' : 'ETH'}, ${ago(l.tx)}`;
+    a.append(money(l.tx.usd), what); li.append(a);
+    return li;
+  }));
+}
+const ago = tx => { const s = Math.max(1, Math.round(Date.now() / 1000 - tx.time)); return s < 90 ? `${s}s ago` : `${Math.round(s / 60)} min ago`; };
+const ethText = tx => `${tx.eth < 1e-6 ? 'Under 0.000001' : tx.eth.toLocaleString('en-US', { maximumSignificantDigits: 4 })} ETH`;
+const title = tx => ({ usdc: `${tx.usd < 0.01 ? 'Under 0.01' : tx.usd.toLocaleString('en-US', { maximumFractionDigits: 2 })} USDC`, eth: tx.usd ? `${ethText(tx)} (about ${money(tx.usd)})` : ethText(tx), made: 'A new contract', other: 'Someone used an app or token' })[tx.kind];
+
+/** The note beside the pointer. */
+function explain(under) {
+  const tip = $('tip'), tx = under && known.get(under.tag >>> 2);
+  tip.hidden = !under || !!hand || !$('card').hidden;
+  if (tip.hidden) return;
+  let head, text;
+  if (under.kind === 1) {
+    const n = k => landed.filter(l => l.tx.kind === k).length.toLocaleString('en-US');
+    head = 'Money on the move'; text = `${n('usdc')} USDC and ${n('eth')} ETH transactions flowed in here in the last minute.`;
+  } else if (tx) { head = title(tx); text = `Sent ${ago(tx)}. Click for details.`; if (!isMoney(tx)) text = text.replace('Sent', 'Happened'); }
+  else { head = 'The pool'; text = 'Transactions that didn’t send USDC or ETH end up here.'; }
+  tip.children[0].textContent = head; tip.children[1].textContent = text;
+  const x = over.x * unit, y = over.y * unit;
+  tip.style.translate = `${clamp(x + 18, 8, innerWidth - tip.offsetWidth - 8)}px ${clamp(y - tip.offsetHeight - 14, 8, innerHeight - tip.offsetHeight - 8)}px`;
 }
 
 // ---- Live feed: public Base nodes, straight from the visitor's browser. ----
@@ -235,7 +325,7 @@ async function poll() {
       }
     }
     fails = 0;
-    say('Live. Every drop is a transaction on Base. The more it moves, the bigger it is.');
+    say(`This is Base, live. Each drop is one real transaction, a few seconds old. ${touch ? 'Tap' : 'Point at'} one to see what it is.`);
   } catch (e) {
     fails++;
     if (fails % 2 === 0) { node = (node + 1) % NODES.length; next = 0; }
@@ -246,21 +336,23 @@ async function poll() {
 const say = t => { if ($('status').textContent !== t) $('status').textContent = t; };
 
 // ---- Hands: move to push, hold to gather, click to see a transaction or burst the big drop. ----
-let hand = null, over = null;
+let hand = null, over = null, stirred = -1e9, pointed = -1;
 const at = e => [e.clientX / unit, e.clientY / unit];
 const canvas = $('tank');
 canvas.onpointerdown = e => { canvas.setPointerCapture(e.pointerId); const [x, y] = at(e); hand = { x, y, x0: x, y0: y, t: performance.now() }; over = { x, y }; };
 canvas.onpointermove = e => {
   const [x, y] = at(e);
-  if (over && !paused) drop.drop_touch(beads, count, x, y, clamp((x - over.x) * 0.16, -0.4, 0.4), clamp((y - over.y) * 0.16, -0.4, 0.4), hand ? 3.6 : 2.4, 0);
-  over = { x, y };
+  // Falling drops stay put, so they can be pointed at.
+  if (over && !paused && (hand || y > h * 0.7)) drop.drop_touch(beads, count, x, y, clamp((x - over.x) * 0.16, -0.4, 0.4), clamp((y - over.y) * 0.16, -0.4, 0.4), hand ? 3.6 : 2.4, 0);
+  over = { x, y }; stirred = performance.now();
   if (hand) { hand.x = x; hand.y = y; }
 };
-canvas.onpointerup = () => {
+canvas.onpointerup = e => {
   if (hand && performance.now() - hand.t < 260 && Math.hypot(hand.x - hand.x0, hand.y - hand.y0) < 0.5) tap(hand.x, hand.y);
   hand = null;
+  if (e.pointerType !== 'mouse') over = null;
 };
-canvas.onpointercancel = () => { hand = null; };
+canvas.onpointercancel = () => { hand = over = null; };
 canvas.onpointerleave = () => { over = null; };
 
 function tap(x, y) {
@@ -269,20 +361,20 @@ function tap(x, y) {
     const p = beads / 4 + i * 8, d = Math.hypot(F[p] - x, F[p + 1] - y);
     if (d < near) { near = d; best = p; }
   }
+  $('top').classList.remove('open');
   if (best < 0) return shut();
-  if (U[best + 6]) { shut(); return burst(x, y); }
+  if (U[best + 6] === 1) { shut(); $('top').classList.add('open'); return burst(x, y); }
   picked = U[best + 7] >>> 2;
   const tx = known.get(picked);
   $('card').hidden = false;
   $('link').hidden = !tx;
   if (!tx) {
-    $('what').textContent = picked ? 'An older transaction' : 'Here before you';
-    $('when').textContent = picked ? 'Its details are no longer kept.' : 'This was in the pool when you arrived. It isn’t a transaction.';
+    $('what').textContent = picked ? 'An older transaction' : 'The pool';
+    $('when').textContent = picked ? 'Its details are no longer kept.' : 'Transactions that didn’t send USDC or ETH end up here. This bit was already in it when you arrived.';
     return;
   }
-  const eth = `${tx.eth < 1e-6 ? 'Under 0.000001' : tx.eth.toLocaleString('en-US', { maximumSignificantDigits: 4 })} ETH`;
-  $('what').textContent = { usdc: `${tx.usd < 0.01 ? 'Under 0.01' : tx.usd.toLocaleString('en-US', { maximumFractionDigits: 2 })} USDC`, eth: tx.usd ? `${eth} (about ${money(tx.usd)})` : eth, made: 'A new contract', other: 'An app or token transaction' }[tx.kind];
-  $('when').textContent = `${{ usdc: 'The largest USDC transfer in this transaction', eth: 'Sent with this transaction', made: 'Created on Base', other: 'No USDC moved and no ETH sent' }[tx.kind]}, ${new Date(tx.time * 1000).toLocaleTimeString()}.`;
+  $('what').textContent = title(tx);
+  $('when').textContent = `${{ usdc: 'The largest USDC transfer in this transaction', eth: 'Sent with this transaction', made: 'Someone put new code on Base', other: 'No USDC or ETH was sent' }[tx.kind]}, ${new Date(tx.time * 1000).toLocaleTimeString()}.`;
   $('link').href = 'https://basescan.org/tx/' + tx.hash;
 }
 /** Throws the big drop's beads outwards. Their springs bring them home. */
@@ -321,7 +413,7 @@ layout(location=0) in vec2 p;layout(location=1) in vec2 home;layout(location=2) 
 uniform vec2 tank;uniform float size;uniform uint picked;out vec4 ink;
 void main(){gl_Position=vec4(p.x/tank.x*2.-1.,1.-p.y/tank.y*2.,0,1);gl_PointSize=size;
 uint kind=who.y&3u;float pale=kind==1u?1.:kind==3u?2.2:0.;if(picked>0u&&who.y>>2==picked)pale=4.;
-ink=vec4(1.,pale,who.x==1u?.5:home.x,float(who.x));}`,
+ink=vec4(1.,pale,who.x>0u?.5:home.x,who.x>0u?1.:0.);}`,
   `in vec4 ink;out vec4 o;void main(){vec2 q=gl_PointCoord*2.-1.;float k=max(0.,1.-dot(q,q));o=ink*k*k*k;}`);
 const blur = half && program(VERT, `in vec2 uv;uniform sampler2D t;uniform vec2 d;out vec4 o;void main(){o=texture(t,uv)*.2;
 for(int i=1;i<=4;i++){float k=i==1?.16:i==2?.12:i==3?.08:.04;o+=(texture(t,uv+d*float(i))+texture(t,uv-d*float(i)))*k;}}`);
@@ -434,7 +526,7 @@ function draw(now) {
   gl.useProgram(light.g);
   ['near', 'mid', 'far'].forEach((k, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, layers[k].tex); gl.uniform1i(light.u[k], i); });
   gl.uniform2f(light.u.tank, w, h); gl.uniform2f(light.u.px, 1 / layers.near.x, 1 / layers.near.y);
-  gl.uniform4f(light.u.big, big.x + big.lean, big.y + big.dip, big.r, 0);
+  gl.uniform4f(light.u.big, big.x + big.lean, big.y + big.dip, big.r * big.size, 0);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
 
@@ -449,11 +541,12 @@ addEventListener('resize', resize);
 function moveBig(now) {
   const breath = calm ? 0 : Math.sin(now / 900) * 0.018, near = over && !calm;
   const dx = near ? over.x - big.x : 0, dy = near ? over.y - big.y : 0, d = Math.hypot(dx, dy) + 0.01;
-  const want = near ? big.r * 0.5 * Math.exp(-((d / (big.r * 3)) ** 2)) : 0;
+  const want = near ? big.r * 0.22 * Math.exp(-((d / (big.r * 2)) ** 2)) : 0;
   big.lean += (dx / d * want - big.lean) * 0.08;
   big.dip += (dy / d * want - big.dip) * 0.08;
   big.beat *= 0.94;
-  const sx = big.r * (1 + breath - big.beat * 0.12), sy = big.r * 1.3 * (1 - breath + big.beat * 0.14);
+  big.size += ((big.want ?? 0.8) - big.size) * 0.02;
+  const sx = big.r * big.size * (1 + breath - big.beat * -0.05), sy = big.r * big.size * 1.3 * (1 - breath + big.beat * 0.05);
   for (let i = 0; i < held; i++) {
     const [x, y] = big.homes[i], p = beads / 4 + i * 8;
     // The near side follows the pointer more than the far side, so the drop stretches.
@@ -462,18 +555,30 @@ function moveBig(now) {
   }
 }
 const FULL = 0.2;
-let last = performance.now(), owed = 0, frames = 0, since = last, slow = 0, stepMs = 0;
+let last = performance.now(), told = -1e9, slowly = 1, late = 0, owed = 0, frames = 0, since = last, slow = 0, stepMs = 0;
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(40, now - last);
   last = now;
   look();
   if (!paused) {
-    pourQueue(performance.now());
+    // While a drop is slowed down, new ones wait too. They catch up a little at a time.
+    late = Math.max(0, late + dt * (slowly < 1 ? 1 - slowly : -0.15));
+    pourQueue(performance.now() - late);
     moveBig(now);
+    opened ||= now;
+    let under = watch(now);
+    // Drops that merely pass under a resting pointer are left alone.
+    if (under && under.kind !== 1 && under.y < h * 0.7 && now - stirred > 1200 && under.tag !== pointed) under = null;
+    pointed = under ? under.tag : -1;
+    explain(under);
+    // A drop in the air slows down under the pointer, so there is time to read it and click it.
+    slowly = under && under.kind !== 1 && under.y < h * 0.7 ? 0.12 : 1;
+    if (now - told > 1000) { told = now; tally(now); }
+    $('total').style.left = (big.x + big.lean) * unit + 'px'; $('total').style.top = (big.y + big.dip + big.r * 0.25) * unit + 'px';
     const room = Math.min(MOST - 600, held + w * h * FULL / 0.135), over_ = count - room;
     if (over_ > 0) count = drop.drop_drain(beads, count, h - 1.2, Math.ceil(over_ * dt / 350)) >>> 0;
-    owed += dt * 0.12;
+    owed += dt * 0.12 * slowly;
     const t = performance.now();
     let steps = 0;
     while (owed >= 1) {
