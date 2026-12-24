@@ -1,0 +1,83 @@
+namespace drop
+
+priv fn between(mut random: std.Tape, low: f32, high: f32) -> f32 {
+    low + (high - low) * random.pick(10_001).to_f32() / 10_000.0
+}
+
+/// A tank of beads in random places, some of them on top of each other.
+priv fn random_beads(mut random: std.Tape, n: u64, width: f32, height: f32) -> Vec<Bead> {
+    let beads: Vec<Bead> = []
+    for i in 0..n {
+        let x = between(mut random, 0.0, width)
+        let y = between(mut random, 0.0, height)
+        beads.push(Bead {
+            x, y
+            was_x: x + between(mut random, -2.0, 2.0)
+            was_y: y + between(mut random, -2.0, 2.0)
+            home_x: width / 2.0
+            home_y: height / 2.0
+            held: random.pick(2).to_u32()
+            tag: i.to_u32()
+        })
+    }
+    beads
+}
+
+test "beads never leave the tank, vanish or change owner, however they are pushed" (seed: u64, mut random: std.Tape) {
+    let cols = random.pick(12) + 1
+    let rows = random.pick(12) + 1
+    let width = cols.to_f32()
+    let height = rows.to_f32()
+    let beads = random_beads(mut random, random.pick(60), width, height)
+    let n = beads.len()
+    let starts = Vec.filled<u32>(cols * rows + 1, 0)
+    let order = Vec.filled<u32>(n, 0)
+    for _ in 0..(random.pick(30) + 1) {
+        if random.pick(3) == 0 {
+            let x = between(mut random, -3.0, width + 3.0)
+            let y = between(mut random, -3.0, height + 3.0)
+            let dx = between(mut random, -9.0, 9.0)
+            let dy = between(mut random, -9.0, 9.0)
+            touch(mut beads, x, y, dx, dy, between(mut random, 0.0, 6.0), between(mut random, 0.0, 1.0))
+        }
+        step(mut beads, mut starts, mut order, cols.to_u32(), width, height, 0.01)
+        for i in 0..n {
+            // A lost number (NaN) fails these too.
+            assert beads[i].x >= 0.0 && beads[i].x <= width
+            assert beads[i].y >= 0.0 && beads[i].y <= height
+            assert beads[i].tag == i.to_u32()
+        }
+    }
+}
+
+test "every bead is filed in exactly one grid square" (seed: u64, mut random: std.Tape) {
+    let cols = random.pick(9) + 1
+    let rows = random.pick(9) + 1
+    let beads = random_beads(mut random, random.pick(80), cols.to_f32(), rows.to_f32())
+    let starts = Vec.filled<u32>(cols * rows + 1, 0)
+    let order = Vec.filled<u32>(beads.len(), 0)
+    sort_into_squares(beads, mut starts, mut order, cols)
+    let seen = Vec.filled<u32>(beads.len(), 0)
+    for s in 0..cols * rows {
+        for k in starts[s].to_u64()..starts[s + 1].to_u64() {
+            let i = order[k].to_u64()
+            seen[i] += 1
+            assert square(beads[i], cols, rows) == s
+        }
+    }
+    for n in seen { assert n == 1 }
+}
+
+test "draining takes only free beads from below, and keeps the rest in order" (seed: u64, mut random: std.Tape) {
+    let beads = random_beads(mut random, random.pick(50), 5.0, 9.0)
+    let depth = between(mut random, 0.0, 9.0)
+    let most = random.pick(20).to_u32()
+    let expected: Vec<u32> = []
+    let gone: u32 = 0
+    for b in beads {
+        if gone < most && b.held == 0 && b.y > depth { gone += 1 } else { expected.push(b.tag) }
+    }
+    let left = drain(mut beads, depth, most).to_u64()
+    assert left == expected.len()
+    for i in 0..left { assert beads[i].tag == expected[i] }
+}

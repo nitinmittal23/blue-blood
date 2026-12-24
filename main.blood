@@ -1,0 +1,186 @@
+//! A thick liquid made of beads. The page owns the memory; every function here works on slices of it.
+//!
+//! Beads attract and repel their neighbours ("double density relaxation", Clavet et al. 2005),
+//! which is enough to make them pool, merge and splash. Lengths are in units of the bead's reach,
+//! so the same numbers work on every screen.
+namespace drop
+
+const REST: f32 = 3.2
+const PULL: f32 = 0.09
+const PUSH: f32 = 0.34
+const THICK: f32 = 0.02
+
+/// The fastest a bead may move in one step. Below 1, so it can't jump past a neighbour.
+const TOP_SPEED: f32 = 0.42
+
+/// A bead's place, last place and speed, and the drop it belongs to.
+@repr(C)
+@derive(Copy)
+pub struct Bead {
+    pub x: f32
+    pub y: f32
+    pub was_x: f32
+    pub was_y: f32
+    /// Where a bead of the big drop wants to be. Free beads ignore it.
+    pub home_x: f32
+    pub home_y: f32
+    /// 1 when the bead belongs to the big drop, 0 when it is free.
+    pub held: u32
+    /// The transaction it came from, with its kind in the low two bits.
+    pub tag: u32
+}
+
+/// Sorts bead numbers by grid square. Afterwards square `s` owns `order[starts[s]..starts[s + 1]]`.
+priv fn sort_into_squares(beads: [Bead], mut starts: [u32], mut order: [u32], cols: u64) {
+    for i in 0..starts.len() { starts[i] = 0 }
+    let rows = (starts.len() - 1) / cols
+    for i in 0..beads.len() { starts[square(beads[i], cols, rows)] += 1 }
+    let total: u32 = 0
+    for i in 0..starts.len() {
+        total += starts[i]
+        starts[i] = total
+    }
+    for i in 0..beads.len() {
+        let s = square(beads[i], cols, rows)
+        starts[s] -= 1
+        order[starts[s].to_u64()] = i.to_u32()
+    }
+}
+
+@inline
+priv fn along(at: f32, count: u64) -> u64 {
+    if at > 0.0 { std.num.min(at.to_u64(), count - 1) } else { 0 }
+}
+
+@inline
+priv fn square(b: Bead, cols: u64, rows: u64) -> u64 { along(b.y, rows) * cols + along(b.x, cols) }
+
+@inline
+priv fn within(at: f32, low: f32, high: f32) -> f32 { if at > low { if at < high { at } else { high } } else { low } }
+
+/// Moves every bead one step inside a tank of `width` by `height`.
+/// `starts` holds one number per grid square plus one, `cols` squares to a row.
+@export("drop_step")
+pub fn step(mut beads: [Bead], mut starts: [u32], mut order: [u32], cols: u32, width: f32, height: f32, gravity: f32) {
+    let c = cols.to_u64()
+    if c == 0 || starts.len() < c + 1 || order.len() < beads.len() { return }
+    let rows = (starts.len() - 1) / c
+    for i in 0..beads.len() {
+        let b = beads[i]
+        let vx = (b.x - b.was_x) * 0.996
+        let vy = (b.y - b.was_y) * 0.996
+        if b.held == 1 {
+            // A soft spring home, so the big drop wobbles instead of snapping back.
+            vx = vx * 0.955 + (b.home_x - b.x) * 0.015
+            vy = vy * 0.955 + (b.home_y - b.y) * 0.015
+        } else {
+            vy += gravity
+        }
+        vx = within(vx, 0.0 - TOP_SPEED, TOP_SPEED)
+        vy = within(vy, 0.0 - TOP_SPEED, TOP_SPEED)
+        b.was_x = b.x
+        b.was_y = b.y
+        b.x = within(b.x + vx, 0.0, width)
+        b.y = within(b.y + vy, 0.0, height)
+        beads[i] = b
+    }
+    sort_into_squares(beads, mut starts, mut order, c)
+    for i in 0..beads.len() { relax(mut beads, starts, order, c, rows, i, width, height) }
+}
+
+/// How many neighbours a bead settles against. A settled bead has about 20.
+const CROWD: u64 = 64
+
+/// Settles one bead against its neighbours.
+priv fn relax(mut beads: [Bead], starts: [u32], order: [u32], cols: u64, rows: u64, i: u64, width: f32, height: f32) {
+    let me = beads[i]
+    let col = along(me.x, cols)
+    let row = along(me.y, rows)
+    let first_col = if col > 0 { col - 1 } else { 0 }
+    let last_col = std.num.min(col + 1, cols - 1)
+    let first_row = if row > 0 { row - 1 } else { 0 }
+    let last_row = std.num.min(row + 1, rows - 1)
+    let who: [u32; 64] = [0; 64]
+    let gap: [f32; 64] = [0.0; 64]
+    let found: u64 = 0
+    let density: f32 = 0.0
+    let near: f32 = 0.0
+    for r in first_row..last_row + 1 {
+        for k in starts[r * cols + first_col].to_u64()..starts[r * cols + last_col + 1].to_u64() {
+            let j = order[k].to_u64()
+            let dx = beads[j].x - me.x
+            let dy = beads[j].y - me.y
+            let d2 = dx * dx + dy * dy
+            if d2 >= 1.0 || d2 < 0.000001 || found == CROWD { continue }
+            let d = d2.sqrt()
+            let q = 1.0 - d
+            density += q * q
+            near += q * q * q
+            who[found] = j.to_u32()
+            gap[found] = d
+            found += 1
+        }
+    }
+    let pressure = (density - REST) * PULL
+    let near_pressure = near * PUSH
+    let vx = me.x - me.was_x
+    let vy = me.y - me.was_y
+    let moved_x: f32 = 0.0
+    let moved_y: f32 = 0.0
+    for n in 0..found {
+        let j = who[n].to_u64()
+        let b = beads[j]
+        let d = gap[n]
+        let q = 1.0 - d
+        let dx = b.x - me.x
+        let dy = b.y - me.y
+        // Half goes to each bead, so the pair's middle never moves. The last term is thickness:
+        // neighbours drifting apart or together are slowed.
+        let closing = ((b.x - b.was_x - vx) * dx + (b.y - b.was_y - vy) * dy) / d
+        let shove = within((pressure * q + near_pressure * q * q) * 0.25 - closing * q * THICK, -0.12, 0.12) / d
+        beads[j].x = within(b.x + dx * shove, 0.0, width)
+        beads[j].y = within(b.y + dy * shove, 0.0, height)
+        moved_x -= dx * shove
+        moved_y -= dy * shove
+    }
+    beads[i].x = within(me.x + moved_x, 0.0, width)
+    beads[i].y = within(me.y + moved_y, 0.0, height)
+}
+
+/// Pushes the beads near (`x`, `y`) by (`dx`, `dy`), and draws them in by `pull`.
+@export("drop_touch")
+pub fn touch(mut beads: [Bead], x: f32, y: f32, dx: f32, dy: f32, radius: f32, pull: f32) {
+    if radius <= 0.0 { return }
+    for i in 0..beads.len() {
+        let ox = x - beads[i].x
+        let oy = y - beads[i].y
+        let far = (ox * ox + oy * oy).sqrt() / radius
+        if far >= 1.0 { continue }
+        let near = 1.0 - far
+        // Speed is the gap between a bead's place and its last one, so moving the last one pushes it.
+        beads[i].was_x -= dx * near + ox * pull * near
+        beads[i].was_y -= dy * near + oy * pull * near
+        if pull > 0.0 {
+            beads[i].was_x += (beads[i].x - beads[i].was_x) * 0.12 * near
+            beads[i].was_y += (beads[i].y - beads[i].was_y) * 0.12 * near
+        }
+    }
+}
+
+/// Removes up to `most` of the oldest free beads that lie below `depth`, keeping the rest in order.
+/// Returns how many beads are left at the front of `beads`.
+@export("drop_drain")
+pub fn drain(mut beads: [Bead], depth: f32, most: u32) -> u32 {
+    let gone: u32 = 0
+    let kept: u64 = 0
+    for i in 0..beads.len() {
+        let b = beads[i]
+        if gone < most && b.held == 0 && b.y > depth {
+            gone += 1
+            continue
+        }
+        beads[kept] = b
+        kept += 1
+    }
+    kept.to_u32()
+}

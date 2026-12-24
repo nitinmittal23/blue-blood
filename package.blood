@@ -1,0 +1,6 @@
+Package {
+    name: "drop"
+    version: "0.1.0"
+    entry: "drop"
+    ffi: Ffi { symbols: ["drop_*"] }
+}
